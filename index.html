@@ -581,21 +581,29 @@ async function checkout(event){
    * If your existing orders table uses different customer/address/item column
    * names, adjust this payload to match that table before deploying.
    */
-  const payload={
-    id:orderId,
-    customer_id:session.user.id,
-    customer_name:name,
-    customer_phone:phone,
-    customer_address:address,
-    customer_note:note,
-    items:orderItems,
-    subtotal:total,
-    total:total,
-    status:'pending',
-    payment_method:method,
-    payment_status:method==='upi'?'verification_pending':'not_required',
-    payment_reference:method==='upi'?reference:null
-  };
+  const payload = {
+  id: orderId,
+  customer_id: session.user.id,
+
+  customer_name: name,
+  customer_phone: phone,
+
+  // Match your existing Supabase column names
+  delivery_address: address,
+  customer_address: address,
+  customer_note: note,
+
+  items: orderItems,
+  subtotal: total,
+  total: total,
+
+  status: 'pending',
+  payment_method: method,
+  payment_status: method === 'upi'
+    ? 'verification_pending'
+    : 'not_required',
+  payment_reference: method === 'upi' ? reference : null
+};
   const {error}=await db.from('orders').insert(payload);
   busy=false;$('checkoutBtn').textContent='Place order';updateAuthUI();
   if(error){
