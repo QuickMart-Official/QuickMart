@@ -1,8 +1,207 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuickMart Admin</title><style>body{margin:0;background:#f5f8f5;color:#18241c;font:15px system-ui,Arial}header{background:#123b25;color:white;padding:18px}header div,main{max-width:1000px;margin:auto}header a{color:white;float:right}main{padding:20px 14px}.card{background:white;border:1px solid #e1e9e3;border-radius:14px;padding:18px;margin:14px 0}.hidden{display:none!important}input,select{width:100%;padding:11px;border:1px solid #d5e1d7;border-radius:8px;font:inherit;margin:5px 0 12px;box-sizing:border-box}label{font-size:12px;font-weight:800}.btn{border:0;border-radius:8px;background:#138a42;color:white;padding:10px 14px;font-weight:800;cursor:pointer}.secondary{background:#e8f5eb;color:#123b25}.danger{background:#a72a20}.muted{font-size:12px;color:#68756c;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.status{background:#eef7ef;border-radius:8px;padding:10px;margin:10px 0;white-space:pre-wrap}.error{background:#fff0ee;color:#a72a20}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e1e9e3}.order{border:1px solid #e1e9e3;border-radius:10px;padding:12px;margin:10px 0}.photo-preview{width:100px;height:100px;object-fit:contain;background:#f1f7f2;border:1px solid #d5e1d7;border-radius:10px;display:block;margin:8px 0}.product-thumb{width:48px;height:48px;object-fit:contain;border-radius:8px;background:#f1f7f2;vertical-align:middle;margin-right:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}.tabs{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.grid{grid-template-columns:1fr}}</style></head><body><header><div><b style="font-size:22px">QuickMart 🛒 Admin</b><a href="index.html">View shop ↗</a></div></header><main><div id="setup" class="card"><h2>Connect Supabase first</h2><p class="muted">Paste your project URL and anon/publishable key in admin.html as described in README.txt. Never put a service_role/secret key in browser code.</p></div><div id="login" class="card"><h2>Admin sign in</h2><p class="muted">Create your user in Supabase Authentication, then insert its UUID into admin_users using SQL Editor. See README.txt.</p><form id="loginForm"><label>Email</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button class="btn">Sign in</button></form><div id="loginMsg" class="status hidden"></div></div><div id="dash" class="hidden"><div class="card"><div class="row"><div><h2>Store dashboard</h2><span id="who" class="muted"></span></div><button id="refresh" class="btn secondary">Refresh</button><button id="logout" class="btn danger">Sign out</button></div><div id="msg" class="status hidden"></div></div><div class="card" id="shopSettingsCard"><h2>Shop availability</h2><p id="shopStatus" class="status">Loading shop status...</p><label for="closedMessage">Message shown when shop is closed</label><input id="closedMessage" maxlength="300" value="Sorry, QuickMart is currently closed. Please visit again soon."><div class="row"><button id="openShop" type="button" class="btn">Open shop</button><button id="closeShop" type="button" class="btn danger">Close shop</button></div><p class="muted">Changes are saved in Supabase and remain after refresh.</p></div><div class="card tabs"><button class="btn" data-tab="productsTab">Products</button><button class="btn secondary" data-tab="ordersTab">Orders</button></div><section id="productsTab" class="card"><h2>Product catalogue</h2><form id="form"><input id="id" type="hidden"><div class="grid"><div><label>Product name</label><input id="name" maxlength="100" required></div><div><label>Category</label><input id="category" maxlength="60" required placeholder="Fruits & Vegetables"></div><div><label>Unit / pack size</label><input id="unit" maxlength="40" required placeholder="1 kg"></div><div><label>Price ₹</label><input id="price" type="number" min="0.01" max="100000" step="0.01" required></div><div><label>Product photo</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><img id="photoPreview" class="photo-preview hidden" alt="Selected product photo preview"><div class="muted">JPG, PNG, WEBP or GIF; maximum 5 MB.</div></div><div><label>Emoji fallback (optional)</label><input id="emoji" maxlength="8" value="🛒"></div><div><label>Availability</label><select id="active"><option value="true">Visible / in stock</option><option value="false">Hidden / unavailable</option></select></div></div><button class="btn">Save product</button> <button class="btn secondary" type="button" id="clear">Clear</button></form><h3>Products</h3><div id="list" class="tablewrap"></div></section><section id="ordersTab" class="card hidden"><h2>Customer orders</h2><div id="orders">No orders loaded.</div></section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL='https://vjvfxprgfkhamoppczja.supabase.co',SUPABASE_ANON_KEY='sb_publishable_gyjNR_zOmOFORKdjovXB8A_8htsN_Ef';const ready=SUPABASE_URL.startsWith('https://')&&!SUPABASE_URL.includes('YOUR_')&&SUPABASE_ANON_KEY.length>20&&!SUPABASE_ANON_KEY.includes('YOUR_');const db=ready?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;const $=id=>document.getElementById(id),money=n=>'₹'+Number(n).toLocaleString('en-IN');function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function note(t,err=false){$('msg').textContent=t;$('msg').classList.remove('hidden');$('msg').classList.toggle('error',err)}function loginNote(t,err=false){$('loginMsg').textContent=t;$('loginMsg').classList.remove('hidden');$('loginMsg').classList.toggle('error',err)}if(ready)$('setup').classList.add('hidden');else $('login').classList.add('hidden');async function show(user){$('login').classList.add('hidden');$('dash').classList.remove('hidden');$('who').textContent=user.email||user.id;await loadAll()}async function loadProducts(){let {data,error}=await db.from('products').select('*').order('name');if(error)return note('Product loading error: '+error.message,true);$('list').dataset.data=JSON.stringify(data||[]);$('list').innerHTML=data&&data.length?'<table><tr><th>Product</th><th>Price</th><th>Visibility</th><th>Action</th></tr>'+data.map(p=>`<tr><td>${p.image_url?`<img class="product-thumb" src="${esc(p.image_url)}" alt="">`:`<span class="product-thumb" style="display:inline-grid;place-items:center">${esc(p.emoji||'🛒')}</span>`} ${esc(p.name)}<br><span class="muted">${esc(p.category)} · ${esc(p.unit)}</span></td><td>${money(p.price)}</td><td>${p.active?'Visible':'Hidden'}</td><td><button class="btn secondary" data-edit="${esc(p.id)}">Edit</button> <button class="btn danger" data-delete="${esc(p.id)}">Delete</button></td></tr>`).join('')+'</table>':'No products yet. Add one above.'}async function loadOrders(){let {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false}).limit(100);if(error){$('orders').textContent='Could not load orders: '+error.message;return}$('orders').innerHTML=data&&data.length?data.map(o=>`<article class="order"><b>Order ${esc(o.id.slice(0,8))} · ${money(o.subtotal)}</b><p class="muted">${esc(new Date(o.created_at).toLocaleString())}</p><p>${esc(o.customer_name)} · ${esc(o.customer_phone)}<br>${esc(o.delivery_address)}</p><p><b>Payment:</b> ${o.payment_method==='upi'?'UPI':'Cash on delivery'} · <b>Payment status:</b> ${esc(o.payment_status||'not_required')}${o.payment_reference?`<br><b>UPI reference / UTR:</b> ${esc(o.payment_reference)}`:''}${o.payment_method==='upi'&&o.payment_status!=='paid'?`<br><button class="btn secondary" data-verify-payment="${esc(o.id)}">Mark UPI as verified / paid</button>`:''}</p><pre>${(Array.isArray(o.items)?o.items:[]).map(i=>`${esc(i.name)} × ${esc(i.quantity)} — ${money(Number(i.unit_price)*Number(i.quantity))}`).join('\n')}</pre><label>Status</label><select data-status="${esc(o.id)}"><option value="pending" ${o.status==='pending'?'selected':''}>Pending</option><option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option><option value="packing" ${o.status==='packing'?'selected':''}>Packing</option><option value="out_for_delivery" ${o.status==='out_for_delivery'?'selected':''}>Out for delivery</option><option value="delivered" ${o.status==='delivered'?'selected':''}>Delivered</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option></select> <button class="btn" data-update="${esc(o.id)}">Update status</button></article>`).join(''):'No orders yet.'}async function loadShopSettings(){const out=$('shopStatus');if(!db){out.textContent='Supabase is not configured.';return}const {data,error}=await db.from('store_settings').select('is_open,closed_message,updated_at').eq('id',true).maybeSingle();if(error){out.textContent='Could not load shop settings: '+error.message;out.classList.add('error');return}if(!data){out.textContent='No shop settings row found. Run the store_settings SQL setup first.';return}$('closedMessage').value=data.closed_message||'Sorry, QuickMart is currently closed. Please visit again soon.';out.textContent=data.is_open?'🟢 Shop is OPEN':'🔴 Shop is CLOSED';out.classList.toggle('error',!data.is_open)}async function setShopOpen(isOpen){const out=$('shopStatus');const message=$('closedMessage').value.trim()||'Sorry, QuickMart is currently closed. Please visit again soon.';const {error}=await db.from('store_settings').update({is_open:isOpen,closed_message:message,updated_at:new Date().toISOString()}).eq('id',true);if(error){note('Could not update shop status: '+error.message,true);return}note(isOpen?'Shop opened.':'Shop closed.');await loadShopSettings()}$('openShop').onclick=()=>setShopOpen(true);$('closeShop').onclick=()=>setShopOpen(false);
-async function loadAll(){await loadProducts();await loadOrders();await loadShopSettings()}let existingImageUrl='';function clear(){ $('form').reset();$('id').value='';$('emoji').value='🛒';existingImageUrl='';$('photoPreview').src='';$('photoPreview').classList.add('hidden') }
-$('photo').onchange=()=>{const f=$('photo').files[0];if(!f){$('photoPreview').classList.add('hidden');return}if(f.size>5*1024*1024){$('photo').value='';note('Photo is larger than 5 MB. Choose a smaller image.',true);return}const allowed=['image/jpeg','image/png','image/webp','image/gif'];if(!allowed.includes(f.type)){ $('photo').value='';note('Choose a JPG, PNG, WEBP or GIF image.',true);return} $('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden')};
-async function uploadPhoto(){const f=$('photo').files[0];if(!f)return existingImageUrl;if(f.size>5*1024*1024)throw new Error('Photo is larger than 5 MB.');const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[f.type];if(!ext)throw new Error('Choose a JPG, PNG, WEBP or GIF image.');const path=Date.now()+'-'+Math.random().toString(36).slice(2,10)+'.'+ext;const {error}=await db.storage.from('product-images').upload(path,f,{contentType:f.type,cacheControl:'3600',upsert:false});if(error)throw error;return db.storage.from('product-images').getPublicUrl(path).data.publicUrl}
-$('loginForm').onsubmit=async e=>{e.preventDefault();if(!db)return loginNote('Configure Supabase first.',true);let {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)return loginNote(error.message,true);let {data:adm,error:ae}=await db.from('admin_users').select('user_id').eq('user_id',data.user.id).maybeSingle();if(ae||!adm){await db.auth.signOut();return loginNote('This account is not authorized as a QuickMart admin. Follow README SQL setup.',true)}await show(data.user)};$('logout').onclick=async()=>{await db.auth.signOut();$('dash').classList.add('hidden');$('login').classList.remove('hidden')};$('refresh').onclick=loadAll;$('clear').onclick=clear;
-$('form').onsubmit=async e=>{e.preventDefault();const saveButton=$('form').querySelector('button[type=submit],button:not([type])');saveButton.disabled=true;saveButton.textContent='Saving…';try{const imageUrl=await uploadPhoto();let p={name:$('name').value.trim(),category:$('category').value.trim(),unit:$('unit').value.trim(),price:Number($('price').value),emoji:$('emoji').value.trim()||'🛒',image_url:imageUrl||null,active:$('active').value==='true'};let result=$('id').value?await db.from('products').update(p).eq('id',$('id').value):await db.from('products').insert(p);if(result.error)throw result.error;clear();note('Product saved with photo.');await loadProducts()}catch(err){note('Save failed: '+(err.message||String(err)),true)}finally{saveButton.disabled=false;saveButton.textContent='Save product'}};$('list').onclick=async e=>{let b=e.target.closest('button');if(!b)return;let ps=JSON.parse($('list').dataset.data||'[]');if(b.dataset.edit){let p=ps.find(x=>x.id===b.dataset.edit);if(!p)return;for(let k of ['id','name','category','unit','price','emoji','active'])$(k).value=String(p[k]??'');$('active').value=String(p.active);existingImageUrl=p.image_url||'';$('photo').value='';if(existingImageUrl){$('photoPreview').src=existingImageUrl;$('photoPreview').classList.remove('hidden')}else{$('photoPreview').classList.add('hidden')}scrollTo(0,0)}if(b.dataset.delete&&confirm('Delete this product?')){let {error}=await db.from('products').delete().eq('id',b.dataset.delete);if(error)note(error.message,true);await loadProducts()}};$('orders').onclick=async e=>{let verify=e.target.closest('[data-verify-payment]');if(verify){const id=verify.dataset.verifyPayment;if(!confirm('Have you checked your UPI app/bank and confirmed this exact payment amount and reference? Only mark paid after verifying the actual credit.'))return;verify.disabled=true;let {error}=await db.from('orders').update({payment_status:'paid'}).eq('id',id).eq('payment_method','upi');if(error)note('Could not update payment: '+error.message,true);else note('Payment marked verified. Make sure you personally checked the bank/UPI credit.');await loadOrders();return}let b=e.target.closest('[data-update]');if(!b)return;let id=b.dataset.update,select=$('orders').querySelector('[data-status="'+CSS.escape(id)+'"]');let {error}=await db.from('orders').update({status:select.value}).eq('id',id);if(error)note(error.message,true);else note('Order status updated.');await loadOrders()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{['productsTab','ordersTab'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('secondary',x!==b))});(async()=>{if(!db)return;let {data}=await db.auth.getSession();if(data.session){let {data:adm}=await db.from('admin_users').select('user_id').eq('user_id',data.session.user.id).maybeSingle();if(adm)await show(data.session.user);else await db.auth.signOut()}})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickMart Admin</title>
+<style>
+:root{--green:#138a42;--dark:#123b25;--bg:#f4f8f5;--line:#dce7df;--red:#b42318;--amber:#8a5700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#18241c;font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:var(--dark);color:white;padding:18px 16px}header h1{margin:0;font-size:23px}header p{margin:5px 0 0;color:#d7e9dc}
+main{max-width:1100px;margin:20px auto;padding:0 14px 40px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px;box-shadow:0 3px 12px #183d2510}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd8ce;border-radius:9px;background:white;color:#18241c}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+button{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}button.secondary{background:#e8f2eb;color:var(--dark)}button.danger{background:#b42318}button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:#617066;font-size:13px}.hidden{display:none!important}.notice{padding:10px 12px;border-radius:9px;background:#edf7ef;margin:10px 0;white-space:pre-wrap}.error{background:#fff0ef;color:#8e1b13}.warning{background:#fff6df;color:#704600}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f2f7f3;font-size:13px}td small{display:block;color:#66746a;margin-top:4px}.tablewrap{overflow-x:auto}
+.product{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:76px 1fr;gap:12px;margin:10px 0}.product img{width:76px;height:76px;object-fit:cover;border-radius:9px;background:#f1f5f1}.product .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.status{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf7ef;font-size:12px;font-weight:700}
+@media(max-width:600px){main{margin:12px auto}.card{padding:12px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>🛒 QuickMart Admin</h1><p>Manage products, orders, and shop availability</p></header>
+<main>
+<section id="loginCard" class="card">
+<h2>Admin login</h2>
+<p class="muted">Use your existing QuickMart admin account.</p>
+<div class="grid"><div><label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div></div>
+<p><button id="loginBtn">Log in</button></p><div id="loginMsg" class="notice hidden"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card">
+<div class="row"><div><h2>Shop availability</h2><div id="shopSummary" class="muted">Checking shop status…</div></div><button id="shopToggle" class="secondary" disabled>Loading…</button></div>
+<label for="closedMessage">Message shown when shop is closed</label><input id="closedMessage" maxlength="250" value="Sorry, QuickMart is currently closed. Please visit again soon.">
+<p><button id="saveClosedMessage" class="secondary">Save closed message</button></p><div id="shopMsg" class="notice hidden"></div>
+</div>
+<div class="card">
+<div class="row"><h2>Orders</h2><button id="refreshOrders" class="secondary">Refresh orders</button></div>
+<p class="muted">Order statuses are saved to Supabase. If the list fails to load, the error is shown here.</p><div id="ordersMsg" class="notice hidden"></div>
+<div class="tablewrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Save</th></tr></thead><tbody id="ordersBody"><tr><td colspan="7">Loading orders…</td></tr></tbody></table></div>
+</div>
+<div class="card">
+<h2 id="productFormTitle">Add product</h2>
+<input id="productId" type="hidden">
+<div class="grid">
+<div><label for="pName">Product name *</label><input id="pName" maxlength="120" placeholder="e.g. Fresh Milk"></div>
+<div><label for="pCategory">Category</label><input id="pCategory" maxlength="80" placeholder="e.g. Dairy"></div>
+<div><label for="pUnit">Unit</label><input id="pUnit" maxlength="40" placeholder="e.g. 500 ml"></div>
+<div><label for="pPrice">Price (₹) *</label><input id="pPrice" type="number" min="0" step="0.01"></div>
+<div><label for="pEmoji">Fallback emoji</label><input id="pEmoji" maxlength="12" value="🛒"></div>
+<div><label for="pPhoto">Product photo</label><input id="pPhoto" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div>
+</div>
+<label><input id="pActive" type="checkbox" checked style="width:auto"> Active / visible in store</label>
+<p><button id="saveProduct">Save product</button> <button id="cancelEdit" class="secondary hidden">Cancel edit</button></p>
+<div id="productMsg" class="notice hidden"></div>
+</div>
+<div class="card"><div class="row"><h2>Products</h2><button id="refreshProducts" class="secondary">Refresh products</button></div><div id="productsMsg" class="notice hidden"></div><div id="productsList">Loading products…</div></div>
+<div class="card"><div class="row"><span class="muted">Signed in as admin</span><button id="logoutBtn" class="danger">Log out</button></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* IMPORTANT: Paste your existing Supabase project URL and PUBLIC anon/publishable key below.
+   Never use a service_role/secret key in this browser file. */
+const SUPABASE_URL = 'https://vjvfxprgfkhamoppczja.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_gyjNR_zOmOFORKdjovXB8A_8htsN_Ef';
+const ready = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('PASTE_') && !!SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('PASTE_');
+const supabaseClient = ready ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let currentShopOpen = true;
+let productsCache = [];
+
+function show(id, message, error=false){const el=$(id);el.textContent=message;el.classList.remove('hidden','error','warning');if(error)el.classList.add('error');}
+function hide(id){$(id).classList.add('hidden');}
+function escapeHtml(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(v){return '₹'+Number(v||0).toFixed(2);}
+function prettyStatus(v){return ({pending:'Pending',confirmed:'Confirmed',packing:'Packing',out_for_delivery:'Out for delivery',delivered:'Delivered',cancelled:'Cancelled'}[v]||v||'Pending');}
+function orderItems(items){if(Array.isArray(items))return items.map(x=>`${x.quantity ?? x.qty ?? 1} × ${x.name ?? x.title ?? 'Item'}`).join(', ');if(typeof items==='string')return items;return items?JSON.stringify(items):'—';}
+
+async function checkAdmin(){
+ const {data:{user},error}=await supabaseClient.auth.getUser();
+ if(error||!user)return false;
+ const {data,error:adminError}=await supabaseClient.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+ if(adminError)throw new Error('Could not verify admin access: '+adminError.message);
+ return !!data;
+}
+async function login(){
+ hide('loginMsg');
+ if(!ready){show('loginMsg','Supabase configuration is missing. Edit SUPABASE_URL and SUPABASE_ANON_KEY in admin.html using your existing project URL and public anon/publishable key.',true);return;}
+ $('loginBtn').disabled=true;
+ try{
+  const {error}=await supabaseClient.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+  if(error)throw error;
+  if(!await checkAdmin()){await supabaseClient.auth.signOut();throw new Error('This account is not listed in admin_users. Use your existing authorized admin account.');}
+  await openDashboard();
+ }catch(e){show('loginMsg',e.message||String(e),true);}finally{$('loginBtn').disabled=false;}
+}
+async function openDashboard(){
+ $('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');
+ await Promise.allSettled([loadShopSettings(),loadOrders(),loadProducts()]);
+}
+async function loadShopSettings(){
+ $('shopToggle').disabled=true;$('shopToggle').textContent='Loading…';
+ try{
+  const {data,error}=await supabaseClient.from('store_settings').select('is_open,closed_message').eq('id',true).single();
+  if(error)throw error;
+  currentShopOpen=!!data.is_open;$('closedMessage').value=data.closed_message||'Sorry, QuickMart is currently closed. Please visit again soon.';
+  $('shopSummary').textContent=currentShopOpen?'Shop is OPEN — customers can place orders.':'Shop is CLOSED — checkout should be blocked.';
+  $('shopToggle').textContent=currentShopOpen?'Close shop':'Open shop';$('shopToggle').className=currentShopOpen?'danger':'';
+  $('shopToggle').disabled=false;show('shopMsg','Shop settings loaded.');
+ }catch(e){$('shopSummary').textContent='Could not load shop status.';$('shopToggle').textContent='Unavailable';show('shopMsg','Shop settings error: '+e.message,true);}
+}
+async function toggleShop(){
+ $('shopToggle').disabled=true;
+ try{
+  const next=!currentShopOpen;
+  const {error}=await supabaseClient.from('store_settings').update({is_open:next,updated_at:new Date().toISOString()}).eq('id',true);
+  if(error)throw error;
+  currentShopOpen=next;$('shopSummary').textContent=currentShopOpen?'Shop is OPEN — customers can place orders.':'Shop is CLOSED — checkout should be blocked.';
+  $('shopToggle').textContent=currentShopOpen?'Close shop':'Open shop';$('shopToggle').className=currentShopOpen?'danger':'';show('shopMsg','Shop status saved.');
+ }catch(e){show('shopMsg','Could not save shop status: '+e.message,true);}finally{$('shopToggle').disabled=false;}
+}
+async function saveClosedMessage(){
+ try{const {error}=await supabaseClient.from('store_settings').update({closed_message:$('closedMessage').value.trim(),updated_at:new Date().toISOString()}).eq('id',true);if(error)throw error;show('shopMsg','Closed-shop message saved.');}
+ catch(e){show('shopMsg','Could not save message: '+e.message,true);}
+}
+async function loadOrders(){
+ $('ordersBody').innerHTML='<tr><td colspan="7">Loading orders…</td></tr>';hide('ordersMsg');
+ try{
+  const {data,error}=await supabaseClient.from('orders').select('*').order('created_at',{ascending:false}).limit(200);
+  if(error)throw error;
+  if(!data?.length){$('ordersBody').innerHTML='<tr><td colspan="7">No orders found.</td></tr>';return;}
+  $('ordersBody').innerHTML=data.map(o=>{
+   const id=String(o.id??'');const status=o.status||'pending';const pay=`${escapeHtml(o.payment_method||'cod')} / ${escapeHtml(o.payment_status||'not_required')}${o.payment_reference?'<small>Ref: '+escapeHtml(o.payment_reference)+'</small>':''}`;
+   const paymentButton=(o.payment_method==='upi'&&o.payment_status!=='paid')?`<button class="secondary" data-paid="${escapeHtml(id)}">Mark paid</button>`:'';
+   return `<tr><td><strong>#${escapeHtml(id.slice(0,8)||'—')}</strong><small>${escapeHtml(o.created_at?new Date(o.created_at).toLocaleString():'')}</small></td><td>${escapeHtml(o.customer_name||'—')}<small>${escapeHtml(o.customer_phone||'')}</small><small>${escapeHtml(o.delivery_address||'')}</small></td><td>${escapeHtml(orderItems(o.items))}</td><td>${money(o.subtotal)}</td><td>${pay}<div style="margin-top:6px">${paymentButton}</div></td><td><select data-status="${escapeHtml(id)}">${['pending','confirmed','packing','out_for_delivery','delivered','cancelled'].map(s=>`<option value="${s}" ${s===status?'selected':''}>${prettyStatus(s)}</option>`).join('')}</select></td><td><button data-save-status="${escapeHtml(id)}">Save status</button></td></tr>`;
+  }).join('');
+  $('ordersBody').querySelectorAll('[data-save-status]').forEach(b=>b.addEventListener('click',()=>saveOrderStatus(b.getAttribute('data-save-status'))));
+  $('ordersBody').querySelectorAll('[data-paid]').forEach(b=>b.addEventListener('click',()=>markPaid(b.getAttribute('data-paid'))));
+ }catch(e){$('ordersBody').innerHTML='<tr><td colspan="7">Could not load orders.</td></tr>';show('ordersMsg','Orders error: '+e.message,true);}
+}
+async function saveOrderStatus(id){
+ const select=$('ordersBody').querySelector(`[data-status="${CSS.escape(id)}"]`);if(!select)return;
+ try{const {error}=await supabaseClient.from('orders').update({status:select.value}).eq('id',id);if(error)throw error;show('ordersMsg','Order status updated to '+prettyStatus(select.value)+'.');}
+ catch(e){show('ordersMsg','Could not update order status: '+e.message,true);}
+}
+async function markPaid(id){
+ if(!confirm('Only confirm payment after you have independently verified the UPI payment in your bank/UPI app. Mark this order as paid?'))return;
+ try{const {error}=await supabaseClient.from('orders').update({payment_status:'paid'}).eq('id',id);if(error)throw error;show('ordersMsg','Payment marked paid after your confirmation.');await loadOrders();}
+ catch(e){show('ordersMsg','Could not update payment status: '+e.message,true);}
+}
+function resetProductForm(){
+ ['productId','pName','pCategory','pUnit','pPrice'].forEach(id=>$(id).value='');$('pEmoji').value='🛒';$('pActive').checked=true;$('pPhoto').value='';$('productFormTitle').textContent='Add product';$('saveProduct').textContent='Save product';$('cancelEdit').classList.add('hidden');
+}
+async function loadProducts(){
+ $('productsList').textContent='Loading products…';hide('productsMsg');
+ try{
+  const {data,error}=await supabaseClient.from('products').select('*').order('name');
+  if(error)throw error;productsCache=data||[];
+  if(!productsCache.length){$('productsList').textContent='No products found.';return;}
+  $('productsList').innerHTML=productsCache.map(p=>`<div class="product"><img src="${escapeHtml(p.image_url||'')}" alt="" onerror="this.style.display='none'"><div><strong>${escapeHtml(p.name)}</strong><div>${money(p.price)} / ${escapeHtml(p.unit||'')} <span class="status">${p.active?'Active':'Hidden'}</span></div><small>${escapeHtml(p.category||'')}</small><div class="actions"><button class="secondary" data-edit="${escapeHtml(p.id)}">Edit</button><button class="danger" data-delete="${escapeHtml(p.id)}">Delete</button></div></div></div>`).join('');
+  $('productsList').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>editProduct(b.getAttribute('data-edit'))));
+  $('productsList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteProduct(b.getAttribute('data-delete'))));
+ }catch(e){$('productsList').textContent='Could not load products.';show('productsMsg','Products error: '+e.message,true);}
+}
+function editProduct(id){
+ const p=productsCache.find(x=>String(x.id)===String(id));if(!p)return;
+ $('productId').value=p.id;$('pName').value=p.name||'';$('pCategory').value=p.category||'';$('pUnit').value=p.unit||'';$('pPrice').value=p.price??'';$('pEmoji').value=p.emoji||'🛒';$('pActive').checked=!!p.active;
+ $('productFormTitle').textContent='Edit product';$('saveProduct').textContent='Update product';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}
+async function saveProduct(){
+ const name=$('pName').value.trim(),price=Number($('pPrice').value);if(!name||$('pPrice').value===''||!Number.isFinite(price)||price<0){show('productMsg','Enter a product name and a valid non-negative price.',true);return;}
+ $('saveProduct').disabled=true;
+ try{
+  const id=$('productId').value;let imageUrl=(productsCache.find(p=>String(p.id)===String(id))||{}).image_url||null;const file=$('pPhoto').files[0];
+  if(file){
+   if(file.size>5*1024*1024)throw new Error('Photo must be 5 MB or smaller.');
+   if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))throw new Error('Use a JPG, PNG, WEBP, or GIF image.');
+   const path=`${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+   const {error:uploadError}=await supabaseClient.storage.from('product-images').upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;
+   const {data:urlData}=supabaseClient.storage.from('product-images').getPublicUrl(path);imageUrl=urlData.publicUrl;
+  }
+  const record={name,category:$('pCategory').value.trim()||null,unit:$('pUnit').value.trim()||null,price,emoji:$('pEmoji').value.trim()||'🛒',image_url:imageUrl,active:$('pActive').checked};
+  const result=id?await supabaseClient.from('products').update(record).eq('id',id):await supabaseClient.from('products').insert(record);
+  if(result.error)throw result.error;show('productMsg','Product saved.');resetProductForm();await loadProducts();
+ }catch(e){show('productMsg','Could not save product: '+e.message,true);}finally{$('saveProduct').disabled=false;}
+}
+async function deleteProduct(id){
+ const p=productsCache.find(x=>String(x.id)===String(id));if(!p||!confirm(`Delete "${p.name}"? This removes the product record, not necessarily its uploaded photo.`))return;
+ try{const {error}=await supabaseClient.from('products').delete().eq('id',id);if(error)throw error;show('productsMsg','Product deleted.');await loadProducts();}
+ catch(e){show('productsMsg','Could not delete product: '+e.message,true);}
+}
+async function boot(){
+ if(!ready)return;
+ try{const {data:{session}}=await supabaseClient.auth.getSession();if(session&&await checkAdmin())await openDashboard();}
+ catch(e){show('loginMsg',e.message||String(e),true);}
+}
+$('loginBtn').addEventListener('click',login);
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+$('shopToggle').addEventListener('click',toggleShop);$('saveClosedMessage').addEventListener('click',saveClosedMessage);
+$('refreshOrders').addEventListener('click',loadOrders);$('refreshProducts').addEventListener('click',loadProducts);
+$('saveProduct').addEventListener('click',saveProduct);$('cancelEdit').addEventListener('click',resetProductForm);
+$('logoutBtn').addEventListener('click',async()=>{await supabaseClient.auth.signOut();$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');});
+boot();
+</script>
+</body>
+</html>
