@@ -604,7 +604,26 @@ async function checkout(event){
     : 'not_required',
   payment_reference: method === 'upi' ? reference : null
 };
-  const {error}=await db.from('orders').insert(payload);
+  const {data: savedOrder, error} = await db
+  .from('orders')
+  .insert(payload)
+  .select('id')
+  .single();
+
+busy = false;
+$('checkoutBtn').textContent = 'Place order';
+updateAuthUI();
+
+if (error) {
+  console.error('QuickMart order insert failed:', error);
+  setMessage(
+    'Order was not saved: ' + error.message +
+    '. Please do not pay again. Contact support if this repeats.',
+    'error',
+    'checkoutMessage'
+  );
+  return;
+}
   busy=false;$('checkoutBtn').textContent='Place order';updateAuthUI();
   if(error){
     setMessage('Order was not saved: '+error.message+'. Please do not pay again. Contact support if this repeats.','error','checkoutMessage');
