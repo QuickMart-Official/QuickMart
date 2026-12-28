@@ -400,7 +400,29 @@ header {
     min-height: 210px;
   }
 }
-}</style></head><body><header><div class="bar"><div class="logo">Quick<span>Mart</span> 🛒</div><div class="muted">LOCAL DELIVERY<br><b>Haldipokhar, Jharkhand</b></div><input class="search" id="search" placeholder="Search milk, atta, apples..."><button class="btn" id="open">Cart (<span id="count">0</span>)</button></div></header><main><section class="hero"><div><h1>Groceries made easy.</h1><p>Fresh essentials from your neighbourhood.</p><b>FRESH PICKS • FAIR PRICES</b></div><span>🥬🍎</span></section><section id="shopNotice" class="trackbox" aria-live="polite" hidden><h2 id="shopNoticeTitle">Shop status</h2><p id="shopNoticeText"></p></section><section class="trackbox" aria-labelledby="trackTitle"><h2 id="trackTitle">📦 Track your order</h2><p class="muted">Enter the Order ID shown after checkout and the phone number used for that order.</p><div class="trackgrid"><input id="trackOrderId" placeholder="Order ID" autocomplete="off"><input id="trackPhone" type="tel" placeholder="Phone number used at checkout" autocomplete="tel"><button class="btn" id="trackBtn" type="button">Track order</button></div><div id="trackResult" class="trackresult" aria-live="polite" hidden></div><p class="trackhint">For privacy, use the same phone number you entered when placing the order.</p></section><h2>Shop by category</h2><div class="categories" id="cats"></div><div class="row"><h2 id="heading">Popular near you</h2><span class="muted" id="number"></span></div><div id="message" class="hint"></div><section class="products" id="products">Loading products…</section></main><footer><b>QuickMart 🛒</b><p>Local groceries. Friendly service.</p><a href="admin.html">Store admin</a></footer>
+  #loginBtn {
+  background: white;
+  color: #17452a;
+  border: 1px solid #d8e5da;
+  white-space: nowrap;
+}
+
+#loginBtn:hover {
+  background: #edf8ef;
+}
+
+@media (max-width: 600px) {
+  #loginBtn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+}</style></head><body><header><div class="bar"><div class="logo">Quick<span>Mart</span> 🛒</div><div class="muted">LOCAL DELIVERY<br><b>Haldipokhar, Jharkhand</b></div><input class="search" id="search" placeholder="Search milk, atta, apples..."><button class="btn" id="open">Cart (<span id="count">0</span>)</button></div></header><main><section class="hero"><div><h1>Groceries made easy.</h1><p>Fresh essentials from your neighbourhood.</p><b>FRESH PICKS • FAIR PRICES</b></div><span>🥬🍎</span></section><section id="shopNotice" class="trackbox" aria-live="polite" hidden><h2 id="shopNoticeTitle">Shop status</h2><p id="shopNoticeText"></p></section><section class="trackbox" aria-labelledby="trackTitle"><h2 id="trackTitle">📦 Track your order</h2><p class="muted">Enter the Order ID shown after checkout and the phone number used for that order.</p><div class="trackgrid"><input id="trackOrderId" placeholder="Order ID" autocomplete="off"><input id="trackPhone" type="tel" placeholder="Phone number used at checkout" autocomplete="tel"><button class="btn" id="loginBtn" type="button">
+  Continue with Google
+</button>
+<button class="btn" id="open">
+  Cart (<span id="count">0</span>)
+</button></div><div id="trackResult" class="trackresult" aria-live="polite" hidden></div><p class="trackhint">For privacy, use the same phone number you entered when placing the order.</p></section><h2>Shop by category</h2><div class="categories" id="cats"></div><div class="row"><h2 id="heading">Popular near you</h2><span class="muted" id="number"></span></div><div id="message" class="hint"></div><section class="products" id="products">Loading products…</section></main><footer><b>QuickMart 🛒</b><p>Local groceries. Friendly service.</p><a href="admin.html">Store admin</a></footer>
 <div class="overlay" id="overlay"><aside class="drawer"><div class="row"><h2>Your cart</h2><button class="btn" id="close">Close</button></div><div id="cart"></div><h3 id="total"></h3><div class="checkout"><h3>Delivery details</h3><label>Name</label><input id="name" placeholder="Your full name"><label>Phone</label><input id="phone" type="tel" placeholder="10-digit mobile number"><label>Address</label><textarea id="address" placeholder="House, street, area, landmark"></textarea><label>Note (optional)</label><input id="note" placeholder="Delivery instructions"><label>Payment method</label><select id="paymentMethod" style="width:100%;padding:12px;border:1px solid #dce7dd;border-radius:9px;font:inherit"><option value="cod">Cash on delivery</option><option value="upi">Pay online with UPI</option></select><div class="paymentbox" id="upiBox" hidden><b>Pay using UPI</b><p class="hint">1. Tap the UPI payment link below and complete payment in your UPI app. 2. Return here and enter the UPI transaction reference / UTR. QuickMart admin will verify it manually.</p><a id="upiPayLink" href="#" target="_blank" rel="noopener">Pay with UPI app</a><small>UPI ID: <b id="upiIdDisplay">YOUR_UPI_ID@bank</b></small><label for="paymentReference">UPI transaction reference / UTR</label><input id="paymentReference" maxlength="80" placeholder="Enter UTR after paying"><small>Do not enter your UPI PIN here. QuickMart will not ask for it.</small></div><p class="hint">Please confirm delivery fee and availability with the store.</p><button class="btn" style="width:100%" id="checkout">Place order & continue to WhatsApp</button></div></aside></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 // Add your Supabase Project URL and anon/publishable key. Never use service_role here.
