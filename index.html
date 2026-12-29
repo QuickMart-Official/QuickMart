@@ -1,732 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11783d">
-<title>QuickMart | Fresh Groceries Delivered</title>
-<meta name="description" content="Shop everyday groceries with QuickMart. Order online for local delivery in Haldipokhar, Jharkhand.">
-
-<style>
-:root {
-  --green:#168447;
-  --green-dark:#0b6031;
-  --green-light:#eaf7ed;
-  --ink:#17251b;
-  --muted:#718075;
-  --line:#e5ece6;
-  --bg:#f6f9f6;
-  --white:#fff;
-  --red:#c53535;
-  --shadow:0 8px 28px #173d2110;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-a{color:var(--green-dark);text-decoration:none}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
-.topline{background:#0d4828;color:white;text-align:center;padding:8px 12px;font-size:12px}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.nav{min-height:76px;display:flex;align-items:center;gap:14px}
-.logo{font-weight:900;font-size:23px;letter-spacing:-1px;color:var(--green-dark);white-space:nowrap}
-.logo span{color:var(--green)}
-.location{font-size:12px;color:var(--muted);line-height:1.5}
-.search{display:flex;align-items:center;gap:8px;background:#f2f6f2;border:1px solid #e6eee7;border-radius:14px;padding:0 12px;flex:1;min-width:80px}
-.search input{border:0;outline:0;background:transparent;padding:13px 0;width:100%;min-width:0}
-.iconbtn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:11px 13px;font-weight:700}
-.iconbtn:hover{background:var(--green-light)}
-.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:12px 16px;font-weight:800}
-.primary:hover{background:var(--green-dark)}
-.secondary{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;color:var(--ink)}
-.danger{color:var(--red)}
-.nav-actions{display:flex;align-items:center;gap:8px}
-.hero{margin:25px auto 18px;border-radius:25px;overflow:hidden;
-  background:linear-gradient(120deg,#e3f7e6,#f6fbdf 70%,#fff5d9);
-  padding:38px;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px}
-.eyebrow{color:var(--green-dark);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1.3px}
-.hero h1{font-size:clamp(30px,5vw,51px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}
-.hero p{color:#53685a;max-width:500px;line-height:1.7}
-.hero-art{text-align:center;font-size:clamp(65px,10vw,120px);filter:drop-shadow(0 12px 12px #2e663322)}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 14px}
-.section-title h2{font-size:22px;margin:0;letter-spacing:-.5px}
-.notice{padding:14px 16px;border-radius:14px;background:#fff7df;color:#775315;margin:16px 0}
-.success{background:#e8f7ec;color:#175e31;padding:12px;border-radius:12px}
-.error{background:#fff0f0;color:#a32626;padding:12px;border-radius:12px}
-.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 10px}
-.cat{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:10px 15px;border-radius:999px;font-weight:700}
-.cat.active,.cat:hover{background:var(--green);border-color:var(--green);color:#fff}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.product{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:.2s;min-width:0}
-.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.product-img{height:155px;background:#f3f8f2;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:55px}
-.product-img img{width:100%;height:100%;object-fit:cover}
-.product-body{padding:14px}
-.product-name{font-weight:800;line-height:1.35}
-.unit{font-size:12px;color:var(--muted);margin-top:4px}
-.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
-.price{font-weight:900;font-size:17px}
-.add{background:var(--green-light);color:var(--green-dark);border:1px solid #cfe8d3;border-radius:10px;padding:9px 13px;font-weight:900}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:30px;height:30px;border:0;border-radius:9px;background:var(--green);color:white;font-weight:900}
-.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:20px;margin:22px 0}
-.track-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
-.field{width:100%;border:1px solid #dfe8e0;border-radius:12px;padding:12px;background:#fff;outline-color:var(--green)}
-label{font-size:13px;font-weight:800;display:block;margin:12px 0 6px}
-footer{margin-top:40px;background:#103d25;color:#e7f4e9;padding:30px 0}
-.footer-grid{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
-footer a{color:#e7f4e9}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap;font-size:13px}
-.overlay{position:fixed;inset:0;background:#0b2015a8;z-index:50;display:flex;justify-content:flex-end}
-.drawer{background:white;width:min(460px,100%);height:100%;overflow:auto;padding:22px;box-shadow:-10px 0 40px #0002}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
-.drawer-head h2{margin:0}
-.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
-.cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:19px;padding:17px 0}
-.menu-overlay{justify-content:flex-start}
-.menu-drawer{width:min(330px,88%);background:white;height:100%;padding:22px;overflow:auto}
-.menu-links{display:grid;gap:7px;margin-top:20px}
-.menu-links button,.menu-links a{display:flex;align-items:center;gap:12px;padding:14px;border:0;border-radius:12px;background:white;text-align:left;color:var(--ink);font-weight:750}
-.menu-links button:hover,.menu-links a:hover{background:var(--green-light)}
-.page{min-height:55vh;padding:24px 0}
-.order-card{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;background:white}
-.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pill{display:inline-block;background:var(--green-light);color:var(--green-dark);padding:5px 9px;border-radius:999px;font-size:12px;font-weight:800}
-.modal-back{position:fixed;inset:0;background:#0b2015a8;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{background:white;border-radius:20px;padding:24px;width:min(440px,100%);max-height:90vh;overflow:auto}
-.modal h2{margin-top:0}
-hr{border:0;border-top:1px solid var(--line);margin:17px 0}
-#message{margin:12px 0}
-.mobile-label{display:none}
-@media(max-width:850px){
- .location{display:none}.products{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hero{padding:27px}.nav{gap:9px}.logo{font-size:20px}
-}
-@media(max-width:600px){
- .wrap{width:calc(100% - 22px)}.topline{font-size:11px}
- .nav{min-height:65px;flex-wrap:wrap;padding:10px 0}
- .logo{font-size:20px}.search{order:5;flex-basis:100%}
- .nav-actions{margin-left:auto}.nav-actions .account-label{display:none}
- .nav-actions .iconbtn{padding:10px}
- .hero{grid-template-columns:1fr;padding:24px;margin-top:14px}
- .hero-art{display:none}.hero h1{font-size:35px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-img{height:125px}.product-body{padding:11px}
- .product-name{font-size:14px}.price{font-size:15px}
- .track-form{grid-template-columns:1fr}
- .panel{padding:15px}.section-title h2{font-size:20px}
-}
-</style>
-</head>
-<body>
-<div class="topline">Fresh essentials, fair prices · Serving Haldipokhar, Jharkhand</div>
-
-<header>
-  <div class="wrap nav">
-    <button class="iconbtn" id="menuBtn" aria-label="Open menu">☰</button>
-    <a href="#" class="logo" data-page="home">Quick<span>Mart</span> 🛒</a>
-    <div class="location">📍 Delivering to<br><b>Haldipokhar</b></div>
-    <div class="search">
-      <span aria-hidden="true">⌕</span>
-      <input id="search" type="search" placeholder="Search milk, atta, apples..." aria-label="Search products">
-      <button id="clearSearch" class="iconbtn" style="padding:5px 8px" aria-label="Clear search">×</button>
-    </div>
-    <div class="nav-actions">
-      <button class="iconbtn" id="accountBtn"><span>👤</span> <span class="account-label" id="accountLabel">Login</span></button>
-      <button class="primary" id="cartBtn">🛒 <span id="cartCount">0</span></button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="homePage">
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Your neighbourhood grocery store</div>
-        <h1>Groceries made easy.</h1>
-        <p>Everyday essentials, fresh picks and simple ordering—all in one place.</p>
-        <button class="primary" onclick="document.getElementById('shopSection').scrollIntoView({behavior:'smooth'})">Shop groceries →</button>
-      </div>
-      <div class="hero-art" aria-hidden="true">🥦 🍎 🥛</div>
-    </section>
-
-    <div id="shopNotice" class="notice hidden"></div>
-    <div id="message" aria-live="polite"></div>
-
-    <section id="shopSection">
-      <div class="section-title"><h2>Shop by category</h2></div>
-      <div class="categories" id="categories"></div>
-      <div class="section-title"><h2 id="productsHeading">Popular groceries</h2><span class="muted small" id="productCount"></span></div>
-      <div class="products" id="products"><p>Loading groceries…</p></div>
-    </section>
-
-    <section class="panel" id="tracking">
-      <div class="section-title"><h2>📦 Track your order</h2></div>
-      <p class="muted">Enter the Order ID and phone number used at checkout.</p>
-      <form id="trackForm" class="track-form">
-        <input class="field" id="trackOrderId" placeholder="Order ID" required>
-        <input class="field" id="trackPhone" type="tel" placeholder="Phone number" required>
-        <button class="primary" id="trackBtn">Track order</button>
-      </form>
-      <div id="trackResult" aria-live="polite"></div>
-    </section>
-  </section>
-
-  <section id="accountPage" class="page hidden">
-    <div class="section-title"><h2>My Account</h2></div>
-    <div class="panel" id="accountContent">Checking your account…</div>
-    <div class="section-title"><h2>My Orders</h2></div>
-    <p class="muted">Your order history is private to your signed-in account.</p>
-    <div id="myOrders"><p>Sign in to view your orders.</p></div>
-  </section>
-
-  <section id="infoPage" class="page hidden">
-    <button class="secondary" id="backHome">← Back to home</button>
-    <article class="panel" id="infoContent"></article>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap footer-grid">
-    <div><div class="logo" style="color:white">QuickMart 🛒</div><p class="small">Your neighbourhood grocery store.<br>Haldipokhar, Jharkhand, India.</p></div>
-    <div class="footer-links">
-      <a href="#about" data-info="about">About</a>
-      <a href="#support" data-info="support">Contact support</a>
-      <a href="#privacy" data-info="privacy">Privacy policy</a>
-      <a href="#terms" data-info="terms">Terms</a>
-      <a href="#" data-page="account">My Account / Orders</a>
-      <a href="#tracking" data-page="home">Track order</a>
-      <a href="admin.html">Admin</a>
-    </div>
-  </div>
-</footer>
-
-<!-- Side menu -->
-<div id="menuOverlay" class="overlay menu-overlay hidden">
-  <aside class="menu-drawer">
-    <div class="drawer-head"><h2>QuickMart 🛒</h2><button class="iconbtn" id="closeMenu">✕</button></div>
-    <div id="menuUser" class="muted small">Welcome to QuickMart</div>
-    <nav class="menu-links">
-      <button data-page="home">🏠 Home</button>
-      <button data-page="account">👤 My Account</button>
-      <button data-page="account">📦 My Orders</button>
-      <button data-page="home" data-scroll="tracking">🚚 Track Order</button>
-      <button data-info="support">✉️ Contact Support</button>
-      <button data-info="about">ℹ️ About QuickMart</button>
-      <button data-info="privacy">🔒 Privacy Policy</button>
-      <button data-info="terms">📄 Terms & Conditions</button>
-      <button id="menuAuth">🔐 Sign in with Google</button>
-    </nav>
-    <p class="muted small">Support: sakchatgupta@gmail.com</p>
-  </aside>
-</div>
-
-<!-- Cart and checkout -->
-<div id="cartOverlay" class="overlay hidden">
-  <aside class="drawer">
-    <div class="drawer-head"><h2>Your basket 🛒</h2><button class="iconbtn" id="closeCart">✕</button></div>
-    <div id="cartItems"></div>
-    <div class="cart-total"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
-    <p class="muted small">Delivery charges, if applicable, will be confirmed by the store before delivery.</p>
-    <hr>
-    <div id="loginRequired" class="notice hidden">
-      <b>Login required to place an order.</b><br>
-      Sign in with Google to continue to checkout.
-      <button class="primary" id="cartLogin" style="margin-top:12px">Sign in with Google</button>
-    </div>
-    <form id="checkoutForm">
-      <label for="customerName">Full name</label><input class="field" id="customerName" required maxlength="100" autocomplete="name">
-      <label for="customerPhone">Phone number</label><input class="field" id="customerPhone" required type="tel" autocomplete="tel" maxlength="20" placeholder="10-digit phone number">
-      <label for="customerAddress">Delivery address</label><textarea class="field" id="customerAddress" required maxlength="500" rows="3" autocomplete="street-address" placeholder="House, street, village/area"></textarea>
-      <label for="customerNote">Delivery note (optional)</label><textarea class="field" id="customerNote" maxlength="300" rows="2" placeholder="Any special instructions"></textarea>
-      <label for="paymentMethod">Payment method</label>
-      <select class="field" id="paymentMethod"><option value="cod">Cash on Delivery (COD)</option><option value="upi">UPI payment (manual verification)</option></select>
-      <div id="upiBox" class="panel hidden" style="margin:12px 0;padding:14px">
-        <b>Pay using your UPI app</b>
-        <p>UPI ID: <b id="upiText">9508458038@fam</b></p>
-        <p class="muted small">Open your UPI app and pay the exact subtotal. After paying, enter the UTR/reference number below. Your payment is not automatically verified.</p>
-        <a id="upiLink" class="primary" href="#" style="display:inline-block">Open UPI app</a>
-        <label for="paymentReference">UPI UTR / reference number</label>
-        <input class="field" id="paymentReference" maxlength="100" placeholder="Enter after completing payment">
-      </div>
-      <button class="primary" id="checkoutBtn" type="submit" style="width:100%;margin-top:16px">Place order</button>
-      <p class="muted small">By placing your order, you agree to QuickMart's Terms & Conditions.</p>
-    </form>
-    <div id="checkoutMessage" aria-live="polite"></div>
-  </aside>
-</div>
-
-<!-- Sign in dialog -->
-<div id="loginModal" class="modal-back hidden">
-  <section class="modal">
-    <div class="drawer-head"><h2>Welcome to QuickMart</h2><button class="iconbtn" id="closeLogin">✕</button></div>
-    <p class="muted">Sign in with Google to place orders and view your order history.</p>
-    <button class="primary" id="googleLogin" style="width:100%">🌐 Continue with Google</button>
-    <p id="loginMessage" class="small" aria-live="polite"></p>
-    <p class="muted small">Your Google login is handled securely by Supabase. QuickMart does not ask for your Google password.</p>
-  </section>
-</div>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11783d">
+<title>QuickMart | Fresh Groceries Delivered</title><meta name="description" content="Shop everyday groceries with QuickMart in Haldipokhar, Jharkhand.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#168447;--gd:#0d6032;--ink:#17251c;--muted:#6b786f;--bg:#f5f8f5;--line:#e3ebe4;--white:#fff;--gold:#ffd166;--shadow:0 12px 35px #173c2012}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 28px));margin:auto}.topline{background:#0d6032;color:#fff;text-align:center;padding:7px;font-size:12px}.header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.headrow{display:flex;align-items:center;gap:14px;padding:13px 0}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;color:var(--gd);white-space:nowrap}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#20a45a,#0d6032);color:#fff;box-shadow:0 7px 16px #16844730}.search{flex:1;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:15px;background:#f8faf8;outline:none}.search input:focus{border-color:#62b982;box-shadow:0 0 0 3px #16844712}.search span{position:absolute;left:14px;top:11px;font-size:18px}.btn{padding:11px 15px;border-radius:13px;font-weight:750;background:#edf5ef;color:var(--gd);transition:.2s}.btn:hover{transform:translateY(-1px)}.btn.primary{background:var(--g);color:#fff;box-shadow:0 6px 15px #16844725}.btn.dark{background:var(--ink);color:#fff}.btn.small{padding:8px 11px;font-size:13px}.head-actions{display:flex;gap:8px}.navline{display:flex;gap:8px;overflow:auto;padding:0 0 12px}.navline button{white-space:nowrap;background:transparent;padding:8px 12px;border-radius:10px;color:#526158;font-weight:650}.navline button:hover{background:#edf5ef;color:var(--gd)}.hero{margin:24px auto 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}.hero-copy{background:radial-gradient(circle at 100% 0,#d7f7df 0,transparent 42%),linear-gradient(135deg,#fff,#f1fbf3);border:1px solid #e0f0e3;border-radius:28px;padding:clamp(25px,5vw,55px);position:relative;overflow:hidden;min-height:320px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#e1f7e6;color:var(--gd);font-weight:800;border-radius:100px;padding:7px 11px;font-size:12px}.hero h1{font-size:clamp(32px,4.5vw,54px);line-height:1.04;letter-spacing:-1.8px;margin:18px 0 13px;max-width:600px}.hero h1 span{color:var(--g)}.hero p{color:var(--muted);max-width:460px;margin:0 0 22px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-art{border-radius:28px;background:linear-gradient(145deg,#167a40,#0d4d2c);position:relative;overflow:hidden;display:grid;place-items:center;min-height:300px;color:white}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;border:1px solid #ffffff30;width:280px;height:280px}.hero-art:after{width:390px;height:390px}.basket{font-size:clamp(70px,9vw,112px);filter:drop-shadow(0 18px 12px #052d1a55);animation:float 3s ease-in-out infinite;z-index:1}.art-tag{position:absolute;z-index:2;background:#fff;color:var(--gd);padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);font-weight:800;animation:float 3.5s ease-in-out infinite}.tag-one{top:19%;left:8%}.tag-two{bottom:17%;right:8%;animation-delay:.5s}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:30px 0 15px}.section-head h2{margin:0;font-size:clamp(22px,3vw,29px);letter-spacing:-.6px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.offers{position:relative;overflow:hidden;border-radius:23px;margin:20px auto 28px;box-shadow:var(--shadow)}.offer-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.offer-slide{min-width:100%;padding:clamp(24px,4vw,38px);min-height:180px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#123d25;background:linear-gradient(115deg,#d8f8df,#f5ffef)}.offer-slide:nth-child(2){background:linear-gradient(115deg,#fff0c8,#fff9e9)}.offer-slide:nth-child(3){background:linear-gradient(115deg,#d8f0ff,#f5fbff)}.offer-slide h3{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:9px 0}.offer-slide p{margin:0 0 14px;color:#42584a}.offer-emoji{font-size:clamp(54px,8vw,88px);filter:drop-shadow(0 8px 7px #163d2020);animation:float 3s ease-in-out infinite}.offer-controls{position:absolute;bottom:14px;left:25px;display:flex;align-items:center;gap:6px}.offer-dot{width:7px;height:7px;border-radius:9px;background:#53735c66;padding:0}.offer-dot.active{width:23px;background:var(--gd)}.offer-arrow{position:absolute;right:14px;top:14px;display:flex;gap:6px}.offer-arrow button{width:33px;height:33px;border-radius:50%;background:#ffffffc9;color:var(--gd);font-weight:900}.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px auto 30px}.benefit{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.benefit .ico{font-size:24px}.benefit b{display:block;font-size:13px}.benefit small{color:var(--muted);font-size:11px}.categories{display:flex;gap:12px;overflow:auto;padding:3px 1px 10px}.category{min-width:90px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px 10px;text-align:center;transition:.2s}.category:hover,.category.active{border-color:#8ac99d;background:#effaf1;transform:translateY(-2px)}.category .emoji{font-size:29px;display:block;margin-bottom:5px}.category span:last-child{font-size:12px;font-weight:750}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:19px;padding:13px;position:relative;transition:.22s;min-width:0}.product:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.product-visual{height:135px;border-radius:14px;background:linear-gradient(145deg,#f3f8f3,#eaf5eb);display:grid;place-items:center;overflow:hidden;position:relative}.product-visual img{width:100%;height:100%;object-fit:cover}.product-emoji{font-size:60px;filter:drop-shadow(0 7px 5px #17251c18)}.heart{position:absolute;top:9px;right:9px;background:#ffffffed;border:1px solid #e6eee7;border-radius:50%;width:34px;height:34px;font-size:17px;color:#63736a}.heart.saved{color:#e34760}.product h3{font-size:14px;margin:12px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.muted{color:var(--muted)}.product .unit{font-size:12px;color:var(--muted)}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:12px}.price{font-weight:900}.add-btn{background:#eff9f0;color:var(--gd);border:1px solid #a5d7b0;border-radius:10px;padding:8px 13px;font-weight:850}.add-btn:hover{background:var(--g);color:white}.empty{background:white;border:1px dashed #cbd8cd;border-radius:18px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin:20px 0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#526158}.field input,.field textarea,.field select{border:1px solid #dce6dd;border-radius:12px;padding:12px;outline:none;background:#fcfdfc;width:100%}.field input:focus,.field textarea:focus{border-color:#61b47a}.page{display:none}.page.active{display:block}.notice{padding:12px 14px;border-radius:13px;background:#eaf7ed;color:#185d32;margin:12px 0}.notice.error{background:#fff0ef;color:#a52e2e}.notice.warn{background:#fff6dd;color:#755000}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.list-row{padding:14px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#eef5ef;font-size:11px;font-weight:800}.coupon-box{display:flex;gap:8px}.coupon-box input{flex:1;min-width:0}.coupon-chip{display:inline-flex;align-items:center;gap:7px;border:1px dashed #8cc69a;border-radius:12px;padding:10px 12px;background:#f1fbf2;font-size:13px;font-weight:800}.footer{margin-top:50px;background:#102b1b;color:#d7e7dc;padding:35px 0 20px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}.footer a,.footer button{display:block;color:#d7e7dc;background:none;padding:5px 0;text-align:left;font-size:13px}.footer h3{color:#fff;font-size:14px}.footer-bottom{border-top:1px solid #ffffff20;margin-top:24px;padding-top:15px;font-size:12px;color:#9db4a4}.overlay{display:none;position:fixed;inset:0;background:#0a1c10a6;z-index:50;align-items:flex-end;justify-content:center}.overlay.open{display:flex}.drawer{background:#fff;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:22px;animation:rise .25s ease}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.drawer-head h2{margin:0}.close{background:#eff4ef;border-radius:50%;width:35px;height:35px;font-size:20px}.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.qty{display:flex;align-items:center;gap:10px}.qty button{width:29px;height:29px;border-radius:9px;background:#edf7ef;color:var(--gd);font-weight:900}.summary-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.total{font-size:18px;font-weight:900;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}.radio-card{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px}.radio-card:has(input:checked){border-color:var(--g);background:#f0faf2}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#15271b;color:#fff;padding:12px 17px;border-radius:13px;box-shadow:var(--shadow);z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 30px)}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{opacity:.6;pointer-events:none}.hidden{display:none!important}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes rise{from{transform:translateY(20px);opacity:.5}to{transform:translateY(0);opacity:1}}@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:210px}.benefits{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.headrow{flex-wrap:wrap}.brand{flex:1}.search{order:3;flex-basis:100%}.head-actions{margin-left:auto}}@media(max-width:560px){.wrap{width:calc(100% - 22px)}.headrow{gap:8px;padding:10px 0}.brand{font-size:18px}.logo{width:35px;height:35px}.head-actions .btn{padding:9px 10px;font-size:12px}.hero{margin-top:14px}.hero-copy{min-height:0;padding:25px 21px}.hero-art{min-height:190px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:9px;border-radius:15px}.product-visual{height:115px}.product-emoji{font-size:50px}.product h3{font-size:13px}.product-bottom{margin-top:9px}.add-btn{padding:7px 10px}.benefits{gap:8px}.benefit{padding:10px;gap:7px}.benefit .ico{font-size:20px}.benefit small{font-size:10px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.offer-slide{min-height:190px}.offer-emoji{font-size:54px}.offer-controls{left:20px;bottom:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div class="topline">🥬 Fresh essentials for your everyday · Serving Haldipokhar, Jharkhand</div>
+<header class="header"><div class="wrap"><div class="headrow"><a class="brand" href="#" onclick="goPage('home');return false"><span class="logo">🛒</span><span>QuickMart</span></a><div class="search"><span>⌕</span><input id="searchInput" placeholder="Search fruits, snacks, daily essentials…" aria-label="Search products"></div><div class="head-actions"><button class="btn" id="accountBtn" onclick="goPage('account')">👤 <span id="accountLabel">Sign in</span></button><button class="btn primary" onclick="openCart()">🛍️ <span id="cartCount">Cart 0</span></button></div></div><nav class="navline"><button onclick="goPage('home')">Home</button><button onclick="scrollToShop()">Shop groceries</button><button onclick="goPage('wishlist')">❤️ Wishlist</button><button onclick="goPage('track')">📦 Track order</button><button onclick="goPage('account')">My account</button></nav></div></header>
+<main class="wrap">
+<section id="homePage" class="page active">
+<div class="hero"><div class="hero-copy"><span class="eyebrow">🌿 YOUR NEIGHBOURHOOD GROCERY STORE</span><h1>Good food.<br><span>Good days.</span></h1><p>Your everyday groceries, fresh picks and household essentials—all in one easy place.</p><div class="hero-buttons"><button class="btn primary" onclick="scrollToShop()">Shop groceries →</button><button class="btn" onclick="goPage('track')">Track an order</button></div><p style="font-size:12px;margin-top:18px">📍 Local delivery in Haldipokhar · Availability confirmed at checkout</p></div><div class="hero-art"><span class="art-tag tag-one">🌱 Fresh picks</span><div class="basket">🧺</div><span class="art-tag tag-two">💚 Shop local</span></div></div>
+<div class="offers" aria-label="QuickMart promotions"><div class="offer-track" id="offerTrack"><article class="offer-slide"><div><span class="eyebrow">QUICKMART PICKS</span><h3>Little things.<br>Better everyday.</h3><p>Explore your daily essentials in a few taps.</p><button class="btn primary" onclick="scrollToShop()">Explore groceries</button></div><div class="offer-emoji">🥦</div></article><article class="offer-slide"><div><span class="eyebrow">SMART SHOPPING</span><h3>Fill your basket<br>with the good stuff.</h3><p>Browse categories and find your household favourites.</p><button class="btn primary" onclick="scrollToShop()">Shop favourites</button></div><div class="offer-emoji">🛍️</div></article><article class="offer-slide"><div><span class="eyebrow">LOCAL LOVE</span><h3>Your neighbourhood<br>store, online.</h3><p>Place an order and follow its status from your account.</p><button class="btn primary" onclick="goPage('track')">Track order</button></div><div class="offer-emoji">🚲</div></article></div><div class="offer-controls" id="offerDots"></div><div class="offer-arrow"><button aria-label="Previous offer" onclick="moveOffer(-1)">‹</button><button aria-label="Next offer" onclick="moveOffer(1)">›</button></div></div>
+<div class="benefits"><div class="benefit"><span class="ico">🥬</span><div><b>Everyday essentials</b><small>Daily-use favourites</small></div></div><div class="benefit"><span class="ico">🔐</span><div><b>Account protected</b><small>Sign in to order</small></div></div><div class="benefit"><span class="ico">📦</span><div><b>Order tracking</b><small>Check order status</small></div></div><div class="benefit"><span class="ico">💬</span><div><b>Local support</b><small>WhatsApp assistance</small></div></div></div>
+<div id="shopNotice"></div><div id="message"></div><section id="shopSection"><div class="section-head"><div><h2>Shop by category</h2><p>Find what you need, faster.</p></div></div><div class="categories" id="categories"></div><div class="section-head"><div><h2 id="productHeading">Popular groceries</h2><p>Handy picks for your home.</p></div><button class="btn small" onclick="clearFilters()">Clear filters</button></div><div class="products" id="products"><div class="empty">Loading groceries…</div></div></section>
+</section>
+<section id="accountPage" class="page"><div class="section-head"><div><h2>My account</h2><p>Your details, addresses and orders in one place.</p></div><button class="btn" onclick="goPage('home')">← Continue shopping</button></div><div id="accountContent" class="panel"></div><div class="panel"><div class="row"><div><h2 style="margin:0">Saved delivery addresses</h2><p class="muted" style="margin:4px 0">Saved on this device for convenience.</p></div><button class="btn primary" onclick="addAddress()">＋ Add address</button></div><div id="addressList"></div></div><div class="panel"><div class="row"><div><h2 style="margin:0">Your orders</h2><p class="muted" style="margin:4px 0">View previous orders or reorder.</p></div><button class="btn" onclick="loadMyOrders()">↻ Refresh</button></div><div id="ordersList"></div></div></section>
+<section id="wishlistPage" class="page"><div class="section-head"><div><h2>❤️ Your wishlist</h2><p>Keep your favourite products close.</p></div><button class="btn" onclick="goPage('home')">← Shop groceries</button></div><div class="products" id="wishlistProducts"></div></section>
+<section id="trackPage" class="page"><div class="section-head"><div><h2>Track your order</h2><p>Enter the order ID and phone number used at checkout.</p></div></div><div class="panel"><div class="form-grid"><div class="field"><label for="trackOrderId">ORDER ID</label><input id="trackOrderId" placeholder="Paste your order ID"></div><div class="field"><label for="trackPhone">PHONE NUMBER</label><input id="trackPhone" inputmode="tel" placeholder="10-digit mobile number"></div><div class="field full"><button class="btn primary" onclick="trackOrder()">Track order →</button></div></div><div id="trackingResult"></div></div></section>
+<section id="infoPage" class="page"><div class="panel"><button class="btn" onclick="goPage('home')">← Back</button><div id="infoContent"></div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#" onclick="goPage('home');return false" style="color:white"><span class="logo">🛒</span>QuickMart</a><p style="max-width:360px;color:#b5cbb9">Your neighbourhood grocery companion for everyday essentials in Haldipokhar, Jharkhand.</p><a href="https://wa.me/919508458038" target="_blank" rel="noopener">WhatsApp: 9508458038</a></div><div><h3>Explore</h3><button onclick="goPage('home');scrollToShop()">Shop groceries</button><button onclick="goPage('wishlist')">Wishlist</button><button onclick="goPage('track')">Track order</button><button onclick="goPage('account')">My account</button></div><div><h3>Help & information</h3><button onclick="showInfo('about')">About QuickMart</button><button onclick="showInfo('support')">Support</button><button onclick="showInfo('privacy')">Privacy</button><button onclick="showInfo('terms')">Terms</button></div></div><div class="footer-bottom">© <span id="year"></span> QuickMart. Built for the neighbourhood. Prices and delivery availability are confirmed before ordering.</div></div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-head"><h2>Your basket 🛍️</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div id="checkoutArea"></div></div></div>
+<div class="overlay" id="loginOverlay" onclick="if(event.target===this)closeLogin()"><div class="drawer" style="max-width:430px"><div class="drawer-head"><h2>Welcome to QuickMart</h2><button class="close" onclick="closeLogin()">×</button></div><p class="muted">Sign in securely to save your orders and place an order.</p><button class="btn primary" style="width:100%" onclick="loginGoogle()">Continue with Google</button><p class="muted" style="font-size:12px;margin-top:14px">Your Google sign-in is handled by Supabase authentication.</p><div id="loginMessage"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
 (() => {
 'use strict';
-
-/* Public Supabase publishable key only. Never put a service-role key here. */
-const SUPABASE_URL = 'https://vjvfxprgfkhamoppczja.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_gyjNR_zOmOFORKdjovXB8A_8htsN_Ef';
-const STORE_WHATSAPP = '919508458038';
-const STORE_UPI_ID = '9508458038@fam';
-const STORE_UPI_NAME = 'QuickMart';
-const SUPPORT_EMAIL = 'sakchatgupta@gmail.com';
-
-const $ = id => document.getElementById(id);
-const money = n => '₹' + Number(n || 0).toLocaleString('en-IN',{maximumFractionDigits:2});
-const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-const configured = SUPABASE_URL.startsWith('https://') &&
-  SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('PASTE');
-const db = configured && window.supabase
-  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)
-  : null;
-
-let session = null;
-let products = [];
-let cart = {};
-let category = 'All';
-let shopOpen = true;
-let shopMessage = 'Sorry, QuickMart is currently closed. Please visit again soon.';
-let busy = false;
-
-const demoProducts = [
- {id:'demo-1',name:'Fresh Milk',category:'Dairy',unit:'1 litre',price:60,emoji:'🥛'},
- {id:'demo-2',name:'Brown Eggs',category:'Dairy',unit:'6 pieces',price:55,emoji:'🥚'},
- {id:'demo-3',name:'Wheat Atta',category:'Staples',unit:'5 kg',price:250,emoji:'🌾'},
- {id:'demo-4',name:'Basmati Rice',category:'Staples',unit:'1 kg',price:100,emoji:'🍚'},
- {id:'demo-5',name:'Sugar',category:'Staples',unit:'1 kg',price:48,emoji:'🧂'},
- {id:'demo-6',name:'Cooking Oil',category:'Staples',unit:'1 litre',price:145,emoji:'🫗'},
- {id:'demo-7',name:'Fresh Apples',category:'Fruits',unit:'1 kg',price:160,emoji:'🍎'},
- {id:'demo-8',name:'Bananas',category:'Fruits',unit:'1 dozen',price:60,emoji:'🍌'},
- {id:'demo-9',name:'Potatoes',category:'Vegetables',unit:'1 kg',price:30,emoji:'🥔'},
- {id:'demo-10',name:'Onions',category:'Vegetables',unit:'1 kg',price:40,emoji:'🧅'},
- {id:'demo-11',name:'Tomatoes',category:'Vegetables',unit:'1 kg',price:35,emoji:'🍅'},
- {id:'demo-12',name:'Green Peas',category:'Vegetables',unit:'500 g',price:45,emoji:'🫛'},
- {id:'demo-13',name:'Biscuits',category:'Snacks',unit:'Pack',price:20,emoji:'🍪'},
- {id:'demo-14',name:'Potato Chips',category:'Snacks',unit:'Pack',price:20,emoji:'🥔'},
- {id:'demo-15',name:'Tea',category:'Beverages',unit:'250 g',price:125,emoji:'🍵'},
- {id:'demo-16',name:'Coffee',category:'Beverages',unit:'100 g',price:110,emoji:'☕'},
- {id:'demo-17',name:'Bath Soap',category:'Personal Care',unit:'1 bar',price:35,emoji:'🧼'},
- {id:'demo-18',name:'Dishwash Liquid',category:'Household',unit:'Bottle',price:95,emoji:'🧴'}
-];
-
-function setMessage(text, type='success', target='message') {
-  const el = $(target);
-  if (!el) return;
-  el.className = text ? type : '';
-  el.textContent = text;
-}
-function showModal(show=true){ $('loginModal').classList.toggle('hidden',!show); }
-function showCart(show=true){ $('cartOverlay').classList.toggle('hidden',!show); if(show) renderCart(); }
-function showMenu(show=true){ $('menuOverlay').classList.toggle('hidden',!show); }
-function userEmail(){return session?.user?.email || ''}
-function signedIn(){return Boolean(session?.user?.id)}
-
-function updateAuthUI(){
-  $('accountLabel').textContent = signedIn() ? 'Account' : 'Login';
-  $('menuAuth').textContent = signedIn() ? '↪ Sign out' : '🔐 Sign in with Google';
-  $('menuUser').textContent = signedIn() ? 'Signed in as ' + userEmail() : 'Welcome to QuickMart';
-  $('loginRequired').classList.toggle('hidden',signedIn());
-  $('checkoutBtn').disabled = !signedIn() || busy || !shopOpen;
-  $('customerName').disabled = !signedIn();
-  $('customerPhone').disabled = !signedIn();
-  $('customerAddress').disabled = !signedIn();
-  $('customerNote').disabled = !signedIn();
-  $('paymentMethod').disabled = !signedIn();
-  $('paymentReference').disabled = !signedIn();
-  if(signedIn()){
-    const metadata = session.user.user_metadata || {};
-    if(!$('customerName').value) $('customerName').value = metadata.full_name || metadata.name || '';
-  }
-}
-
-async function loginGoogle(){
-  if(!db){$('loginMessage').textContent='Supabase is not configured correctly.';return;}
-  $('loginMessage').textContent='Opening Google sign-in…';
-  const {error} = await db.auth.signInWithOAuth({
-    provider:'google',
-    options:{redirectTo:window.location.origin + window.location.pathname}
-  });
-  if(error) $('loginMessage').textContent =
-    'Google login error: ' + error.message +
-    '. Check that Google is enabled and the OAuth client secret is saved in Supabase.';
-}
-async function signOut(){
-  if(!db) return;
-  const {error}=await db.auth.signOut();
-  if(error){alert('Could not sign out: '+error.message);return;}
-  session=null;updateAuthUI();renderAccount();showMenu(false);showModal(false);
-  setMessage('You have signed out.','success');
-}
-
-function setPage(page){
-  $('homePage').classList.toggle('hidden',page!=='home');
-  $('accountPage').classList.toggle('hidden',page!=='account');
-  $('infoPage').classList.toggle('hidden',page!=='info');
-  showMenu(false);
-  if(page==='account'){renderAccount();loadMyOrders();}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-const infoPages = {
- about:`<h2>About QuickMart</h2>
- <p>QuickMart is a neighbourhood grocery ordering service for customers around Haldipokhar, Jharkhand.</p>
- <p>Browse available products, add items to your basket, and place an order online. The store confirms availability and any applicable delivery charges before delivery.</p>
- <p><b>Contact:</b> <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a></p>`,
- support:`<h2>Contact Support</h2>
- <p>Need help with an order, payment, product or delivery?</p>
- <p><b>Email:</b> <a href="mailto:${SUPPORT_EMAIL}?subject=QuickMart%20Customer%20Support">${SUPPORT_EMAIL}</a></p>
- <p>Please include your Order ID and the phone number used for the order. Never email your Google password, UPI PIN or OTP.</p>`,
- privacy:`<h2>Privacy Policy</h2>
- <p>QuickMart uses your Google sign-in to identify your account and associate orders with you. When you place an order, we process details such as your name, phone number, delivery address, purchased items, order total, payment method and order status.</p>
- <p>These details are used to process orders, arrange delivery, support customers and maintain order records. Order data is stored using Supabase. Google authentication is handled by Google and Supabase.</p>
- <p>We do not ask for your UPI PIN, Google password or one-time password. Manual UPI payments may require a transaction reference for verification.</p>
- <p>For questions or privacy requests, contact <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p>
- <p><b>Note:</b> The store operator must ensure the database access policies match this policy and follow applicable privacy laws.</p>`,
- terms:`<h2>Terms & Conditions</h2>
- <p>Product availability and displayed prices may change. Orders are subject to store confirmation.</p>
- <p>Delivery charges, delivery area and expected delivery time are confirmed by the store. Do not assume delivery is free unless confirmed.</p>
- <p>Cash on Delivery is payable when the order is delivered. UPI payments submitted for manual verification are not automatically confirmed by this website; keep your transaction reference until the store verifies payment.</p>
- <p>Customers must provide accurate contact and delivery details and use their own account. Do not submit another person's personal information without permission.</p>
- <p>For order issues, email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a>.</p>`
-};
-function showInfo(which){
-  $('infoContent').innerHTML=infoPages[which] || infoPages.about;
-  setPage('info');
-}
-
-function getQty(id){return Number(cart[id]||0);}
-function productTotal(){return products.reduce((sum,p)=>sum+Number(p.price||0)*getQty(p.id),0);}
-function cartCount(){return Object.values(cart).reduce((a,b)=>a+Number(b||0),0);}
-function getProduct(id){return products.find(p=>String(p.id)===String(id));}
-
-function renderCategories(){
-  const cats=['All',...new Set(products.map(p=>p.category).filter(Boolean))];
-  if(!cats.includes(category)) category='All';
-  $('categories').innerHTML=cats.map(c=>
-    `<button class="cat ${category===c?'active':''}" data-category="${escapeHTML(c)}">${escapeHTML(c)}</button>`
-  ).join('');
-}
-function renderProducts(){
-  const query=$('search').value.trim().toLowerCase();
-  const shown=products.filter(p=>(category==='All'||p.category===category) &&
-    [p.name,p.category,p.unit].some(v=>String(v||'').toLowerCase().includes(query)));
-  $('productsHeading').textContent=query?'Search results':category==='All'?'Popular groceries':category;
-  $('productCount').textContent=shown.length+' items';
-  $('products').innerHTML=shown.length?shown.map(p=>{
-    const qty=getQty(p.id);
-    const picture=p.image_url
-      ? `<img loading="lazy" src="${escapeHTML(p.image_url)}" alt="${escapeHTML(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span style="display:none">${escapeHTML(p.emoji||'🛍️')}</span>`
-      : escapeHTML(p.emoji||'🛍️');
-    return `<article class="product">
-      <div class="product-img">${picture}</div>
-      <div class="product-body">
-        <div class="product-name">${escapeHTML(p.name)}</div>
-        <div class="unit">${escapeHTML(p.unit||p.category||'Grocery')}</div>
-        <div class="product-bottom"><span class="price">${money(p.price)}</span>
-        ${qty?`<div class="qty"><button data-qty="-1" data-id="${escapeHTML(p.id)}" aria-label="Remove one">−</button><b>${qty}</b><button data-qty="1" data-id="${escapeHTML(p.id)}" aria-label="Add one">+</button></div>`
-        :`<button class="add" data-add="${escapeHTML(p.id)}">ADD +</button>`}</div>
-      </div></article>`;
-  }).join(''):'<p class="muted">No products found. Try another search or category.</p>';
-  $('cartCount').textContent=cartCount();
-}
-function changeQty(id,delta){
-  const p=getProduct(id);if(!p)return;
-  cart[id]=Math.max(0,getQty(id)+delta);
-  if(!cart[id])delete cart[id];
-  renderProducts();renderCart();
-}
-function renderCart(){
-  $('cartCount').textContent=cartCount();
-  const items=products.filter(p=>getQty(p.id)>0);
-  $('cartItems').innerHTML=items.length?items.map(p=>
-    `<div class="cart-item"><div><b>${escapeHTML(p.name)}</b><div class="muted small">${money(p.price)} × ${getQty(p.id)}</div></div>
-    <div class="qty"><button data-cartqty="-1" data-id="${escapeHTML(p.id)}">−</button><b>${getQty(p.id)}</b><button data-cartqty="1" data-id="${escapeHTML(p.id)}">+</button></div></div>`
-  ).join(''):'<p class="muted">Your basket is empty. Add some groceries first.</p>';
-  $('cartSubtotal').textContent=money(productTotal());
-  refreshUpiLink();updateAuthUI();
-}
-function refreshUpiLink(){
-  $('upiText').textContent=STORE_UPI_ID;
-  const amount=productTotal().toFixed(2);
-  $('upiLink').href='upi://pay?'+new URLSearchParams({
-    pa:STORE_UPI_ID,pn:STORE_UPI_NAME,am:amount,cu:'INR',tn:'QuickMart grocery order'
-  }).toString();
-}
-function paymentChanged(){
-  $('upiBox').classList.toggle('hidden',$('paymentMethod').value!=='upi');
-  refreshUpiLink();
-}
-function setShopState(open,message){
-  shopOpen=Boolean(open);if(message)shopMessage=message;
-  $('shopNotice').classList.toggle('hidden',shopOpen);
-  $('shopNotice').textContent=shopOpen?'':shopMessage;
-  if(!shopOpen){
-    $('checkoutBtn').disabled=true;
-    setMessage('QuickMart is currently closed and cannot accept new orders.','error','checkoutMessage');
-  }
-}
-async function refreshShopStatus(){
-  if(!db)return;
-  const {data,error}=await db.from('store_settings')
-    .select('is_open,closed_message').eq('id',true).maybeSingle();
-  if(!error&&data)setShopState(data.is_open,data.closed_message);
-}
-
-async function loadProducts(){
-  if(!db){products=demoProducts;renderCategories();renderProducts();setMessage('Database connection is unavailable. Showing demo products; ordering is disabled until the connection is fixed.','error');$('checkoutBtn').disabled=true;return;}
-  const {data,error}=await db.from('products')
-    .select('id,name,category,unit,price,emoji,image_url,active')
-    .eq('active',true).order('name');
-  if(error){
-    products=demoProducts;
-    renderCategories();renderProducts();
-    setMessage('Could not load live products: '+error.message+'. Showing demo products. Orders should not be placed until this is fixed.','error');
-    $('checkoutBtn').disabled=true;
-    return;
-  }
-  products=(data||[]).map(p=>({...p,price:Number(p.price||0)}));
-  renderCategories();renderProducts();
-  if(!products.length)setMessage('No active products are currently available. Please check back soon.','notice');
-}
-function renderAccount(){
-  if(!signedIn()){
-    $('accountContent').innerHTML=`<h3>You are not signed in</h3><p>Sign in with Google to place orders and view your order history.</p><button class="primary" id="accountLogin">Continue with Google</button>`;
-    $('myOrders').innerHTML='<div class="panel">Sign in to view your personal order history.</div>';
-    const b=$('accountLogin');if(b)b.onclick=()=>showModal(true);
-    return;
-  }
-  const user=session.user,meta=user.user_metadata||{};
-  $('accountContent').innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-    <div style="font-size:35px">👤</div><div><h3 style="margin:0">${escapeHTML(meta.full_name||meta.name||'QuickMart customer')}</h3>
-    <p class="muted">${escapeHTML(user.email||'')}</p><span class="pill">Google account connected</span></div></div>
-    <hr><p class="small muted">Your orders are linked to this signed-in account.</p>
-    <button class="secondary" id="accountRefresh">Refresh orders</button>
-    <button class="secondary danger" id="accountSignOut">Sign out</button>`;
-  $('accountRefresh').onclick=loadMyOrders;
-  $('accountSignOut').onclick=signOut;
-}
-
-async function loadMyOrders(){
-  if(!signedIn()){$('myOrders').innerHTML='<div class="panel">Please sign in to view your orders.</div>';return;}
-  if(!db){$('myOrders').textContent='Database connection is unavailable.';return;}
-  $('myOrders').innerHTML='<p class="muted">Loading your orders…</p>';
-  // customer_id is added by the SQL migration below.
-  const {data,error}=await db.from('orders').select('*')
-    .eq('customer_id',session.user.id).order('created_at',{ascending:false}).limit(50);
-  if(error){
-    $('myOrders').innerHTML=`<div class="error">Could not load order history: ${escapeHTML(error.message)}. Run the SQL setup below and check the orders table policies.</div>`;
-    return;
-  }
-  if(!data?.length){$('myOrders').innerHTML='<div class="panel">No orders found for this account yet. Your future orders will appear here.</div>';return;}
-  $('myOrders').innerHTML=data.map(o=>{
-    const id=o.id||o.order_id||'';
-    const status=o.status||'pending';
-    const total=o.total_amount??o.total??o.subtotal??0;
-    const method=String(o.payment_method||'').toUpperCase();
-    const payment=o.payment_status||'pending';
-    return `<article class="order-card">
-      <div class="order-top"><div><b>Order #${escapeHTML(String(id).slice(0,12))}</b><div class="muted small">${escapeHTML(o.created_at?new Date(o.created_at).toLocaleString('en-IN'):'')}</div></div><span class="pill">${escapeHTML(status)}</span></div>
-      <hr><div>Order total: <b>${money(total)}</b></div>
-      <div class="muted small">Payment: ${escapeHTML(method||'—')} · ${escapeHTML(payment)}</div>
-      <button class="secondary" style="margin-top:12px" data-track-this="${escapeHTML(id)}">Track this order</button>
-    </article>`;
-  }).join('');
-}
-
-function normalizePhone(v){return String(v||'').replace(/\D/g,'').slice(-10);}
-function makeOrderWhatsApp(orderId,details,total,method){
-  const text=`New QuickMart order%0AOrder ID: ${orderId}%0ACustomer: ${details.name}%0APhone: ${details.phone}%0AAddress: ${details.address}%0AItems: ${details.items}%0ASubtotal: ${money(total)}%0APayment: ${method}%0APlease confirm availability and delivery charges.`;
-  window.open('https://wa.me/'+STORE_WHATSAPP+'?text='+encodeURIComponent(decodeURIComponent(text)),'_blank','noopener');
-}
-async function checkout(event){
-  event.preventDefault();
-  if(busy)return;
-  if(!signedIn()){showModal(true);setMessage('Please sign in with Google before placing an order.','error','checkoutMessage');return;}
-  if(!db){setMessage('Database is unavailable. Order not placed.','error','checkoutMessage');return;}
-  if(!shopOpen){setMessage(shopMessage,'error','checkoutMessage');return;}
-  const items=products.filter(p=>getQty(p.id)>0);
-  if(!items.length){setMessage('Your basket is empty.','error','checkoutMessage');return;}
-  const name=$('customerName').value.trim();
-  const phone=$('customerPhone').value.trim();
-  const address=$('customerAddress').value.trim();
-  const note=$('customerNote').value.trim();
-  const method=$('paymentMethod').value;
-  const reference=$('paymentReference').value.trim();
-  if(!name||!phone||!address){setMessage('Please enter your name, phone number and delivery address.','error','checkoutMessage');return;}
-  if(normalizePhone(phone).length!==10){setMessage('Please enter a valid 10-digit Indian phone number.','error','checkoutMessage');return;}
-  if(method==='upi'&&reference.length<6){setMessage('After paying, enter your UPI transaction reference/UTR.','error','checkoutMessage');return;}
-
-  busy=true;updateAuthUI();$('checkoutBtn').textContent='Placing order…';
-  const total=productTotal();
-  const orderId=crypto.randomUUID();
-  const orderItems=items.map(p=>({id:p.id,name:p.name,price:Number(p.price),quantity:getQty(p.id),unit:p.unit||'',image_url:p.image_url||null}));
-  /*
-   * These column names follow the current QuickMart storefront order format.
-   * If your existing orders table uses different customer/address/item column
-   * names, adjust this payload to match that table before deploying.
-   */
-  const payload = {
-  id: orderId,
-  customer_id: session.user.id,
-
-  customer_name: name,
-  customer_phone: phone,
-
-  // Match your existing Supabase column names
-  delivery_address: address,
-  customer_address: address,
-  customer_note: note,
-
-  items: orderItems,
-  subtotal: total,
-  total: total,
-
-  status: 'pending',
-  payment_method: method,
-  payment_status: method === 'upi'
-    ? 'verification_pending'
-    : 'not_required',
-  payment_reference: method === 'upi' ? reference : null
-};
-  const {data: savedOrder, error} = await db
-  .from('orders')
-  .insert(payload)
-  .select('id')
-  .single();
-
-busy = false;
-$('checkoutBtn').textContent = 'Place order';
-updateAuthUI();
-
-if (error) {
-  console.error('QuickMart order insert failed:', error);
-  setMessage(
-    'Order was not saved: ' + error.message +
-    '. Please do not pay again. Contact support if this repeats.',
-    'error',
-    'checkoutMessage'
-  );
-  return;
-}
-  busy=false;$('checkoutBtn').textContent='Place order';updateAuthUI();
-  if(error){
-    setMessage('Order was not saved: '+error.message+'. Please do not pay again. Contact support if this repeats.','error','checkoutMessage');
-    return;
-  }
-  $('trackOrderId').value=orderId;$('trackPhone').value=phone;
-  const summary=orderItems.map(i=>`${i.name} × ${i.quantity}`).join(', ');
-  cart={};renderProducts();renderCart();
-  setMessage('Order placed! Your Order ID is '+orderId+'. Save it to track your order.','success','checkoutMessage');
-  loadMyOrders();
-  makeOrderWhatsApp(orderId,{name,phone,address,items:summary},total,method==='upi'?'UPI - verification pending':'COD');
-  setTimeout(()=>{showCart(false);setPage('account');},1200);
-}
-
-const statusLabels={
- pending:'Order received',confirmed:'Confirmed',accepted:'Confirmed',
- preparing:'Preparing your order',packed:'Packed',out_for_delivery:'Out for delivery',
- delivered:'Delivered',cancelled:'Cancelled',canceled:'Cancelled'
-};
-async function trackOrder(event){
-  event?.preventDefault();
-  const id=$('trackOrderId').value.trim();
-  const phone=$('trackPhone').value.trim();
-  if(!id||!phone){setMessage('Enter both Order ID and phone number.','error','trackResult');return;}
-  if(!db){setMessage('Database is unavailable.','error','trackResult');return;}
-  $('trackBtn').disabled=true;$('trackBtn').textContent='Checking…';
-  const {data,error}=await db.rpc('track_quickmart_order',{
-    p_order_id:id,p_customer_phone:phone
-  });
-  $('trackBtn').disabled=false;$('trackBtn').textContent='Track order';
-  if(error){setMessage('Could not track this order: '+error.message,'error','trackResult');return;}
-  const o=Array.isArray(data)?data[0]:data;
-  if(!o){setMessage('Order not found. Check the Order ID and phone number.','error','trackResult');return;}
-  const status=String(o.status||'pending').toLowerCase();
-  const payment=o.payment_status||'Not available';
-  setMessage('Order found — '+(statusLabels[status]||status)+'. Payment status: '+payment+'.','success','trackResult');
-}
-
-$('menuBtn').onclick=()=>showMenu(true);
-$('closeMenu').onclick=()=>showMenu(false);
-$('cartBtn').onclick=()=>showCart(true);
-$('closeCart').onclick=()=>showCart(false);
-$('accountBtn').onclick=()=>signedIn()?setPage('account'):showModal(true);
-$('closeLogin').onclick=()=>showModal(false);
-$('googleLogin').onclick=loginGoogle;
-$('cartLogin').onclick=()=>showModal(true);
-$('menuAuth').onclick=()=>signedIn()?signOut():showModal(true);
-$('clearSearch').onclick=()=>{$('search').value='';renderProducts();$('search').focus();};
-$('search').addEventListener('input',renderProducts);
-$('paymentMethod').addEventListener('change',paymentChanged);
-$('checkoutForm').addEventListener('submit',checkout);
-$('trackForm').addEventListener('submit',trackOrder);
-$('backHome').onclick=()=>setPage('home');
-
-document.addEventListener('click',event=>{
-  const add=event.target.closest('[data-add]');
-  if(add){changeQty(add.dataset.add,1);return;}
-  const qty=event.target.closest('[data-qty]');
-  if(qty){changeQty(qty.dataset.id,Number(qty.dataset.qty));return;}
-  const cq=event.target.closest('[data-cartqty]');
-  if(cq){changeQty(cq.dataset.id,Number(cq.dataset.cartqty));return;}
-  const cat=event.target.closest('[data-category]');
-  if(cat){category=cat.dataset.category;renderCategories();renderProducts();return;}
-  const page=event.target.closest('[data-page]');
-  if(page){
-    const target=page.dataset.page;
-    setPage(target);
-    if(page.dataset.scroll)setTimeout(()=>$(page.dataset.scroll)?.scrollIntoView({behavior:'smooth'}),100);
-    return;
-  }
-  const info=event.target.closest('[data-info]');
-  if(info){event.preventDefault();showInfo(info.dataset.info);return;}
-  const track=event.target.closest('[data-track-this]');
-  if(track){
-    $('trackOrderId').value=track.dataset.trackThis;
-    const found=products; // keep storefront state unchanged
-    setPage('home');
-    setTimeout(()=>{$('tracking').scrollIntoView({behavior:'smooth'});$('trackPhone').focus();},100);
-  }
-});
-
-async function init(){
-  if(!db){
-    products=demoProducts;renderCategories();renderProducts();
-    setShopState(false,'Database is not connected. Ordering is disabled.');
-    setMessage('Supabase configuration is missing. Live products and checkout are unavailable.','error');
-    updateAuthUI();return;
-  }
-  const {data}=await db.auth.getSession();
-  session=data?.session||null;
-  updateAuthUI();
-  db.auth.onAuthStateChange((_event,newSession)=>{
-    session=newSession;
-    updateAuthUI();
-    if(signedIn())loadMyOrders();
-    else $('myOrders').innerHTML='<div class="panel">Sign in to view your orders.</div>';
-    renderAccount();
-  });
-  await Promise.all([refreshShopStatus(),loadProducts()]);
-  renderCart();renderAccount();paymentChanged();
-}
-init();
+const SUPABASE_URL='https://vjvfxprgfkhamoppczja.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_gyjNR_zOmOFORKdjovXB8A_8htsN_Ef';
+const STORE_WHATSAPP='919508458038';
+const STORE_UPI_ID='9508458038@fam';
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const $=id=>document.getElementById(id);
+let user=null,products=[],cart={},activeCategory='All',searchTerm='',shopOpen=true,shopMessage='',liveProductsReady=false,offerIndex=0,offerTimer=null,appliedCoupon=null,orders=[];
+const demoProducts=[{id:'demo-1',name:'Fresh Tomatoes',category:'Vegetables',unit:'500 g',price:25,emoji:'🍅'},{id:'demo-2',name:'Potatoes',category:'Vegetables',unit:'1 kg',price:30,emoji:'🥔'},{id:'demo-3',name:'Onions',category:'Vegetables',unit:'1 kg',price:35,emoji:'🧅'},{id:'demo-4',name:'Bananas',category:'Fruits',unit:'6 pcs',price:40,emoji:'🍌'},{id:'demo-5',name:'Apples',category:'Fruits',unit:'500 g',price:90,emoji:'🍎'},{id:'demo-6',name:'Milk',category:'Dairy',unit:'500 ml',price:30,emoji:'🥛'},{id:'demo-7',name:'Bread',category:'Bakery',unit:'1 pack',price:35,emoji:'🍞'},{id:'demo-8',name:'Biscuits',category:'Snacks',unit:'1 pack',price:20,emoji:'🍪'}];
+const coupons={WELCOME10:{type:'percent',value:10,min:199,max:50,label:'10% off up to ₹50 on orders ₹199+'},SAVE20:{type:'flat',value:20,min:299,max:20,label:'₹20 off on orders ₹299+'},FRESH5:{type:'percent',value:5,min:99,max:25,label:'5% off up to ₹25 on orders ₹99+'}};
+const infoPages={about:['About QuickMart','QuickMart is a neighbourhood grocery shopping experience for Haldipokhar, Jharkhand. Product availability and delivery are confirmed when you place an order.'],support:['Support','Need help? WhatsApp us at 9508458038 or email sakchatgupta@gmail.com. Please include your order ID if your question is about an order.'],privacy:['Privacy','QuickMart uses account and order information to provide shopping, checkout and order support. Saved addresses and wishlist items in this version are stored locally in your browser on this device. Do not use a shared device to save private details.'],terms:['Terms & conditions','Orders are subject to product availability and confirmation by QuickMart. Any coupon shown here is subject to its displayed minimum order value and discount cap. Manual UPI payments must be verified by the store. Delivery availability and any delivery fee must be confirmed before an order is accepted.']};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2600)}
+function money(n){return '₹'+Number(n||0).toFixed(2).replace(/\.00$/,'')}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function localGet(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
+function localSet(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{toast('Could not save on this device.')}}
+function getWishlist(){return localGet('qm_wishlist',[])}
+function getAddresses(){return localGet('qm_addresses',[])}
+function currentCart(){return Object.entries(cart).filter(([id,q])=>q>0).map(([id,q])=>({product:products.find(p=>String(p.id)===String(id)),qty:q})).filter(x=>x.product)}
+function subtotal(){return currentCart().reduce((s,x)=>s+Number(x.product.price)*x.qty,0)}
+function discountAmount(){if(!appliedCoupon)return 0;const c=coupons[appliedCoupon];if(!c||subtotal()<c.min)return 0;return Math.min(c.type==='percent'?subtotal()*c.value/100:c.value,c.max||Infinity)}
+function updateCartCount(){$('cartCount').textContent=`Cart ${Object.values(cart).reduce((a,b)=>a+b,0)}`}
+function setMessage(text,type=''){const m=$('message');m.innerHTML=text?`<div class="notice ${type}">${escapeHtml(text)}</div>`:''}
+function goPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const id=page==='home'?'homePage':page==='account'?'accountPage':page==='wishlist'?'wishlistPage':page==='track'?'trackPage':'infoPage';$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(page==='account')renderAccount();if(page==='wishlist')renderWishlist();if(page==='track')$('trackOrderId').focus({preventScroll:true});}
+function scrollToShop(){goPage('home');setTimeout(()=>$('shopSection').scrollIntoView({behavior:'smooth'}),30)}
+function showInfo(key){const p=infoPages[key];if(!p)return;$('infoContent').innerHTML=`<h1>${escapeHtml(p[0])}</h1><p>${escapeHtml(p[1])}</p>`;goPage('info')}
+function showLogin(){if(!db){toast('Sign-in service is unavailable.');return}$('loginOverlay').classList.add('open')}
+function closeLogin(){$('loginOverlay').classList.remove('open')}
+async function loginGoogle(){if(!db)return;const redirect=location.origin+location.pathname;const {error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirect}});if(error){$('loginMessage').innerHTML=`<div class="notice error">${escapeHtml(error.message)}</div>`}}
+async function signOut(){if(db)await db.auth.signOut();user=null;updateAuthUI();renderAccount();toast('Signed out.')}
+function updateAuthUI(){$('accountLabel').textContent=user?(user.user_metadata?.full_name||user.email||'Account').split(' ')[0]:'Sign in';}
+function normalizeProduct(p){return {...p,id:p.id,name:p.name||'Product',category:p.category||'Other',unit:p.unit||'1 pc',price:Number(p.price)||0,emoji:p.emoji||'🛒',image_url:p.image_url||''}}
+async function loadProducts(){liveProductsReady=false;if(!db){products=demoProducts.map(normalizeProduct);renderCategories();renderProducts();setMessage('Store connection unavailable. Browsing sample products only; checkout is disabled.','warn');return}const {data,error}=await db.from('products').select('id,name,category,unit,price,emoji,image_url,active').eq('active',true).order('name');if(error){products=demoProducts.map(normalizeProduct);renderCategories();renderProducts();setMessage('Could not load live products. Sample products are shown; checkout is disabled.','warn');return}products=(data||[]).map(normalizeProduct);liveProductsReady=true;renderCategories();renderProducts();setMessage('')}
+async function refreshShopStatus(){if(!db)return;const {data}=await db.from('store_settings').select('is_open,closed_message').eq('id',true).maybeSingle();if(data){shopOpen=data.is_open!==false;shopMessage=data.closed_message||'We are currently not accepting orders.'}$('shopNotice').innerHTML=shopOpen?'':`<div class="notice warn">🔒 ${escapeHtml(shopMessage||'The store is currently closed. Please try again later.')}</div>`;renderCheckout()}
+function renderCategories(){const cats=['All',...new Set(products.map(p=>p.category).filter(Boolean))];$('categories').innerHTML=cats.map(c=>`<button class="category ${c===activeCategory?'active':''}" onclick="chooseCategory(${JSON.stringify(c).replace(/</g,'\\u003c')})"><span class="emoji">${c==='All'?'🛒':categoryEmoji(c)}</span><span>${escapeHtml(c)}</span></button>`).join('')}
+function categoryEmoji(c){return ({Vegetables:'🥦',Fruits:'🍎',Dairy:'🥛',Bakery:'🍞',Snacks:'🍪',Beverages:'🧃',Household:'🧹',Personal:'🧴',Staples:'🌾'})[c]||'🛍️'}
+function chooseCategory(c){activeCategory=c;renderCategories();renderProducts()}
+function clearFilters(){activeCategory='All';searchTerm='';$('searchInput').value='';renderCategories();renderProducts()}
+function productCard(p){const saved=getWishlist().includes(String(p.id));const image=p.image_url?`<img loading="lazy" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" onerror="this.remove()">`:'';return `<article class="product"><div class="product-visual">${image}<span class="product-emoji">${escapeHtml(p.emoji)}</span><button class="heart ${saved?'saved':''}" aria-label="Toggle wishlist" onclick="toggleWishlist('${String(p.id).replace(/'/g,"\\'")}')">${saved?'♥':'♡'}</button></div><h3 title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h3><div class="unit">${escapeHtml(p.unit)}</div><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart('${String(p.id).replace(/'/g,"\\'")}')">${cart[p.id]?`+ ${cart[p.id]}`:'ADD +'}</button></div></article>`}
+function renderProducts(){const list=products.filter(p=>(activeCategory==='All'||p.category===activeCategory)&&(`${p.name} ${p.category} ${p.unit}`).toLowerCase().includes(searchTerm.toLowerCase()));$('productHeading').textContent=searchTerm?`Results for “${searchTerm}”`:activeCategory==='All'?'Popular groceries':activeCategory;$('products').innerHTML=list.length?list.map(productCard).join():'<div class="empty">No matching products found. Try another search or category.</div>'}
+function addToCart(id){if(!liveProductsReady){toast('Live products are unavailable right now.');return}const p=products.find(x=>String(x.id)===String(id));if(!p)return;cart[id]=(cart[id]||0)+1;renderProducts();updateCartCount();renderCart();toast(`${p.name} added to basket`)}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderProducts();updateCartCount();renderCart()}
+function openCart(){renderCart();$('cartOverlay').classList.add('open')}
+function closeCart(){$('cartOverlay').classList.remove('open')}
+function applyCoupon(){const input=$('couponInput');if(!input)return;const code=input.value.trim().toUpperCase();const c=coupons[code];if(!c){appliedCoupon=null;toast('That coupon code is not valid.');renderCart();return}if(subtotal()<c.min){appliedCoupon=null;toast(`Add items worth ${money(c.min-subtotal())} more to use ${code}.`);renderCart();return}appliedCoupon=code;toast(`Coupon ${code} applied!`);renderCart()}
+function removeCoupon(){appliedCoupon=null;renderCart();toast('Coupon removed.')}
+function renderCart(){const items=currentCart();$('cartItems').innerHTML=items.length?items.map(({product:p,qty})=>`<div class="cart-item"><div><b>${escapeHtml(p.name)}</b><div class="muted" style="font-size:12px">${money(p.price)} × ${qty}</div></div><div class="qty"><button onclick="changeQty('${String(p.id).replace(/'/g,"\\'")}',-1)">−</button><b>${qty}</b><button onclick="changeQty('${String(p.id).replace(/'/g,"\\'")}',1)">+</button></div></div>`).join(''):'<div class="empty">Your basket is empty.<br>Pick a few favourites to get started.</div>';renderCheckout()}
+function renderCheckout(){const items=currentCart();if(!items.length){$('checkoutArea').innerHTML='<div style="padding-top:14px"><button class="btn primary" style="width:100%" onclick="closeCart();scrollToShop()">Browse groceries</button></div>';return}const disc=discountAmount();$('checkoutArea').innerHTML=`<div class="panel" style="padding:14px;margin:15px 0"><b>Have a coupon?</b><div class="coupon-box" style="margin-top:9px"><input id="couponInput" placeholder="Enter coupon code" value="${escapeHtml(appliedCoupon||'')}"><button class="btn" onclick="applyCoupon()">Apply</button></div><div class="muted" style="font-size:12px;margin-top:8px">Try: <button class="coupon-chip" onclick="document.getElementById('couponInput').value='WELCOME10'">WELCOME10</button> <button class="coupon-chip" onclick="document.getElementById('couponInput').value='SAVE20'">SAVE20</button> <button class="coupon-chip" onclick="document.getElementById('couponInput').value='FRESH5'">FRESH5</button><br>Demo coupon rules are applied in this browser. Store must confirm discounts before accepting your order.</div></div><div class="summary-line"><span>Subtotal</span><b>${money(subtotal())}</b></div><div class="summary-line"><span>Coupon ${appliedCoupon?`(${appliedCoupon})`:''}</span><b>−${money(disc)}</b></div><div class="summary-line"><span>Delivery fee</span><span>Confirmed by store</span></div><div class="summary-line total"><span>Estimated total*</span><span>${money(Math.max(0,subtotal()-disc))}</span></div><p class="muted" style="font-size:11px">*Delivery fees, stock and any discount are subject to store confirmation. This coupon prototype is not server-validated.</p><div class="panel" style="padding:14px;margin:14px 0"><h3 style="margin:0 0 10px">Delivery details</h3><div class="form-grid"><div class="field"><label>FULL NAME</label><input id="customerName" autocomplete="name" value="${escapeHtml(user?.user_metadata?.full_name||'') }" placeholder="Your name"></div><div class="field"><label>MOBILE NUMBER</label><input id="customerPhone" inputmode="tel" autocomplete="tel" maxlength="10" placeholder="10-digit phone"></div><div class="field full"><label>DELIVERY ADDRESS</label><textarea id="deliveryAddress" rows="2" placeholder="House / village / landmark"></textarea><div id="addressChoices">${renderAddressChoices()}</div></div><div class="field full"><label>ORDER NOTE (OPTIONAL)</label><input id="customerNote" placeholder="Landmark or delivery instruction"></div></div><h3>Payment method</h3><div style="display:grid;gap:8px"><label class="radio-card"><input type="radio" name="paymentMethod" value="COD" checked onchange="paymentChanged()"> Cash on delivery</label><label class="radio-card"><input type="radio" name="paymentMethod" value="UPI" onchange="paymentChanged()"> UPI payment (manual verification)</label></div><div id="upiDetails" class="notice hidden">Pay using UPI ID <b>${STORE_UPI_ID}</b>. After paying, enter your UPI reference/UTR below. The store will verify payment.</div><div class="field hidden" id="utrField" style="margin-top:9px"><label>UPI REFERENCE / UTR</label><input id="paymentReference" placeholder="Enter UPI transaction reference"></div></div><button class="btn primary" style="width:100%;padding:14px" id="placeOrderBtn" onclick="placeOrder()">🔒 Sign in to place order</button><p class="muted" style="font-size:11px;text-align:center">By ordering, you agree that QuickMart may contact you about delivery.</p>`;paymentChanged();const btn=$('placeOrderBtn');if(btn){btn.textContent=user?'Place order →':'🔒 Sign in to place order';btn.disabled=!shopOpen||!liveProductsReady}}
+function renderAddressChoices(){const a=getAddresses();if(!a.length)return '';return `<label class="muted" style="font-size:12px">Saved addresses:</label><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px">${a.map((x,i)=>`<button class="btn small" onclick="useAddress(${i})">${escapeHtml(x.label||'Address '+(i+1))}</button>`).join('')}</div>`}
+function useAddress(i){const a=getAddresses()[i];if(a&&$('deliveryAddress'))$('deliveryAddress').value=a.address}
+function paymentChanged(){const val=document.querySelector('input[name="paymentMethod"]:checked')?.value||'COD';$('upiDetails')?.classList.toggle('hidden',val!=='UPI');$('utrField')?.classList.toggle('hidden',val!=='UPI')}
+function addAddress(){if(!user){showLogin();toast('Sign in to manage your account; addresses are saved on this device.');return}const label=prompt('Address label (Home, Work, etc.):','Home');if(label===null)return;const address=prompt('Enter full delivery address:');if(!address?.trim())return;const a=getAddresses();a.push({label:label.trim()||'Address',address:address.trim()});localSet('qm_addresses',a);renderAccount();toast('Address saved on this device.')}
+function deleteAddress(i){const a=getAddresses();a.splice(i,1);localSet('qm_addresses',a);renderAccount()}
+function toggleWishlist(id){const w=getWishlist(),key=String(id),next=w.includes(key)?w.filter(x=>x!==key):[...w,key];localSet('qm_wishlist',next);renderProducts();renderWishlist();toast(next.includes(key)?'Added to wishlist ❤️':'Removed from wishlist')}
+function renderWishlist(){const w=getWishlist();const list=products.filter(p=>w.includes(String(p.id)));$('wishlistProducts').innerHTML=list.length?list.map(productCard).join():'<div class="empty">Your wishlist is empty. Tap ♡ on any product to save it.</div>'}
+async function renderAccount(){const c=$('accountContent');if(!user){c.innerHTML=`<h2>Sign in to QuickMart</h2><p class="muted">Google sign-in is required to place an order and see your account order history.</p><button class="btn primary" onclick="showLogin()">Continue with Google</button>`;$('ordersList').innerHTML='<div class="empty">Sign in to view your order history.</div>'}else{c.innerHTML=`<div class="row"><div><h2 style="margin:0">Hi, ${escapeHtml(user.user_metadata?.full_name||user.email||'there')} 👋</h2><p class="muted">${escapeHtml(user.email||'Signed in')}</p></div><button class="btn" onclick="signOut()">Sign out</button></div>`;await loadMyOrders()}const a=getAddresses();$('addressList').innerHTML=a.length?a.map((x,i)=>`<div class="list-row row"><div><b>${escapeHtml(x.label)}</b><div class="muted">${escapeHtml(x.address)}</div></div><button class="btn small" onclick="deleteAddress(${i})">Remove</button></div>`).join():'<p class="muted">No saved addresses yet.</p>'}
+async function loadMyOrders(){if(!user||!db){$('ordersList').innerHTML='<div class="empty">Sign in to view order history.</div>';return}const {data,error}=await db.from('orders').select('id,created_at,status,total,subtotal,payment_method,payment_status,items').eq('customer_id',user.id).order('created_at',{ascending:false}).limit(30);if(error){$('ordersList').innerHTML=`<div class="notice error">Could not load orders: ${escapeHtml(error.message)}</div>`;return}orders=data||[];$('ordersList').innerHTML=orders.length?orders.map(o=>`<div class="list-row"><div class="row"><div><b>Order ${escapeHtml(String(o.id).slice(0,8))}</b><div class="muted" style="font-size:12px">${o.created_at?new Date(o.created_at).toLocaleString():''}</div></div><div style="text-align:right"><b>${money(o.total??o.subtotal)}</b><br><span class="pill">${escapeHtml(o.status||'received')}</span></div></div><div class="row" style="margin-top:9px"><button class="btn small" onclick="trackFromHistory('${String(o.id).replace(/'/g,"\\'")}')">Track</button><button class="btn small" onclick="reorder('${String(o.id).replace(/'/g,"\\'")}')">Reorder</button></div></div>`).join():'<div class="empty">No orders found yet.</div>'}
+function trackFromHistory(id){$('trackOrderId').value=id;$('trackPhone').value='';goPage('track');$('trackingResult').innerHTML='<div class="notice">Enter the phone number used for this order, then tap Track order.</div>'}
+function reorder(id){const o=orders.find(x=>String(x.id)===String(id));if(!o){toast('Order details not available.');return}let items=o.items;if(typeof items==='string'){try{items=JSON.parse(items)}catch{items=[]}}if(!Array.isArray(items)){toast('This order does not contain a reusable item list.');return}let added=0;items.forEach(it=>{const p=products.find(p=>String(p.id)===String(it.id||it.product_id));const qty=Number(it.qty||it.quantity||1);if(p&&qty>0){cart[p.id]=(cart[p.id]||0)+qty;added++}});if(!added){toast('Some old items may no longer be available.');return}updateCartCount();renderProducts();renderCart();openCart();toast('Available items added to your basket.')}
+async function placeOrder(){if(!user){showLogin();return}if(!db||!liveProductsReady){toast('Live store connection is not ready. Please try later.');return}if(!shopOpen){toast(shopMessage||'The store is currently closed.');return}const items=currentCart();if(!items.length){toast('Your basket is empty.');return}const name=$('customerName')?.value.trim(),phone=$('customerPhone')?.value.replace(/\D/g,''),address=$('deliveryAddress')?.value.trim(),note=$('customerNote')?.value.trim()||'',method=document.querySelector('input[name="paymentMethod"]:checked')?.value||'COD',reference=$('paymentReference')?.value.trim()||'';if(!name||!phone||phone.length!==10||!address){toast('Enter your name, valid 10-digit phone and address.');return}if(method==='UPI'&&!reference){toast('Enter the UPI reference/UTR after payment.');return}const btn=$('placeOrderBtn');btn.disabled=true;btn.textContent='Placing order…';const sub=subtotal(),disc=discountAmount(),orderItems=items.map(({product:p,qty})=>({id:p.id,name:p.name,category:p.category,unit:p.unit,price:Number(p.price),qty}));const payload={customer_id:user.id,customer_name:name,customer_phone:phone,delivery_address:address,customer_address:address,customer_note:note,items:orderItems,subtotal:sub,total:Math.max(0,sub-disc),status:'received',payment_method:method,payment_status:method==='UPI'?'pending_verification':'pending',payment_reference:method==='UPI'?reference:null};const {data,error}=await db.from('orders').insert(payload).select('id').single();btn.disabled=!shopOpen;btn.textContent='Place order →';if(error){toast('Order failed: '+error.message);return}const orderId=data?.id||'Pending';const message=`Hello QuickMart! I placed an order.\nOrder ID: ${orderId}\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nItems:\n${orderItems.map(i=>`- ${i.name} (${i.qty} × ${money(i.price)})`).join('\n')}\nSubtotal: ${money(sub)}\nCoupon: ${appliedCoupon||'None'}\nDiscount: ${money(disc)}\nEstimated total: ${money(Math.max(0,sub-disc))}\nPayment: ${method}\nReference: ${reference||'N/A'}\nNote: ${note||'None'}\nPlease confirm delivery fee and order availability.`;cart={};appliedCoupon=null;updateCartCount();renderProducts();renderCart();closeCart();toast('Order created! Opening WhatsApp…');window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`,'_blank','noopener');goPage('account');await loadMyOrders()}
+async function trackOrder(){const id=$('trackOrderId').value.trim(),phone=$('trackPhone').value.replace(/\D/g,'');const out=$('trackingResult');if(!id||phone.length<10){out.innerHTML='<div class="notice error">Enter the order ID and the 10-digit phone number.</div>';return}if(!db){out.innerHTML='<div class="notice error">Tracking service is unavailable.</div>';return}out.innerHTML='<div class="notice">Looking up your order…</div>';const {data,error}=await db.rpc('track_quickmart_order',{p_order_id:id,p_customer_phone:phone});if(error||!data||Array.isArray(data)&&!data.length){out.innerHTML='<div class="notice error">Order not found. Check the order ID and phone number.</div>';return}const result=Array.isArray(data)?data[0]:data;const status=String(result.status||'received');const steps=['received','confirmed','preparing','out_for_delivery','delivered'];const current=steps.indexOf(status.toLowerCase().replaceAll(' ','_'));out.innerHTML=`<div class="notice"><b>Order status: ${escapeHtml(status.replaceAll('_',' '))}</b><p style="margin:5px 0 0">Order ID: ${escapeHtml(String(result.id||id))}</p></div><div style="display:grid;gap:8px">${steps.map((s,i)=>`<div class="list-row" style="padding:9px 0;opacity:${current<0||i<=current?1:.45}">${i<=(current<0?0:current)?'✅':'○'} ${s.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())}</div>`).join('')}</div><p class="muted" style="font-size:12px">If the status is incorrect, contact QuickMart support with your order ID.</p>`}
+function initOffers(){const track=$('offerTrack'),slides=[...track.children],dots=$('offerDots');dots.innerHTML=slides.map((_,i)=>`<button class="offer-dot ${i===0?'active':''}" aria-label="Show offer ${i+1}" onclick="setOffer(${i})"></button>`).join();function update(){track.style.transform=`translateX(-${offerIndex*100}%)`;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===offerIndex))}window.setOffer=i=>{offerIndex=(i+slides.length)%slides.length;update();resetOfferTimer()};window.moveOffer=delta=>window.setOffer(offerIndex+delta);function resetOfferTimer(){clearInterval(offerTimer);offerTimer=setInterval(()=>window.setOffer(offerIndex+1),5500)}resetOfferTimer()}
+$('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim();renderProducts();if(searchTerm&&$('homePage').classList.contains('active'))$('shopSection').scrollIntoView({behavior:'smooth',block:'start'})});
+async function init(){ $('year').textContent=new Date().getFullYear();initOffers();renderCategories();renderProducts();updateCartCount();await Promise.all([refreshShopStatus(),loadProducts()]);if(db){const {data}=await db.auth.getSession();user=data.session?.user||null;updateAuthUI();db.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;updateAuthUI();if($('accountPage').classList.contains('active'))renderAccount();renderCart()})}renderCart();renderAccount();}
+window.goPage=goPage;window.scrollToShop=scrollToShop;window.showInfo=showInfo;window.showLogin=showLogin;window.closeLogin=closeLogin;window.loginGoogle=loginGoogle;window.signOut=signOut;window.chooseCategory=chooseCategory;window.clearFilters=clearFilters;window.addToCart=addToCart;window.changeQty=changeQty;window.openCart=openCart;window.closeCart=closeCart;window.applyCoupon=applyCoupon;window.removeCoupon=removeCoupon;window.paymentChanged=paymentChanged;window.useAddress=useAddress;window.addAddress=addAddress;window.deleteAddress=deleteAddress;window.toggleWishlist=toggleWishlist;window.loadMyOrders=loadMyOrders;window.trackFromHistory=trackFromHistory;window.reorder=reorder;window.placeOrder=placeOrder;window.trackOrder=trackOrder;
+init().catch(e=>{console.error(e);toast('QuickMart could not finish loading. Refresh the page.')});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
